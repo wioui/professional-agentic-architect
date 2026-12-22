@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-labelledby="title desc">
   <title id="title">Professional Agentic Architect — practice questions and study guide</title>
-  <desc id="desc">Banner for a free Google Cloud Professional Agentic Architect certification study kit with 100 scenario questions, a timed exam and a study guide.</desc>
+  <desc id="desc">Banner for a free Google Cloud Professional Agentic Architect certification study kit with 300 scenario questions, five timed exam forms and a study guide.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#081226"/>
@@ -68,7 +68,7 @@
 
     <rect x="64" y="238" width="86" height="6" rx="3" fill="url(#accent)"/>
 
-    <text x="64" y="285" fill="#c9d8f7" font-size="22" font-weight="500">100 scenario questions · explained answers · timed exam · study guide</text>
+    <text x="64" y="285" fill="#c9d8f7" font-size="22" font-weight="500">300 scenario questions · 5 exam forms · explained answers · study guide</text>
     <text x="64" y="320" fill="#8ea6cf" font-size="16">Free · community-maintained · works offline · not affiliated with Google</text>
   </g>
 </svg>

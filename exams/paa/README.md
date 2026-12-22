@@ -1,6 +1,6 @@
 # Professional Agentic Architect (`paa`)
 
-Google Cloud Certified Professional Agentic Architect study materials: blueprint, 100-question bank and study plan.
+Google Cloud Certified Professional Agentic Architect study materials: blueprint, 300-question bank and study plan.
 
 ## What the certification covers
 
@@ -36,7 +36,18 @@ Agent Development Kit (ADK), Agent Gateway, Agent Identity, Agent Registry, Agen
 
 ## Question bank
 
-`questions.en.json` holds 100 questions, balanced to the blueprint: d1 = 13, d2 = 17, d3 = 33, d4 = 22, d5 = 15. Every question has a scenario, four options, an explanation for each option, official sources, a verification date and a volatility flag.
+`questions.en.json` holds 300 questions, balanced to the blueprint: d1 = 40, d2 = 50, d3 = 100, d4 = 65, d5 = 45. Every question has a scenario, four options, an explanation for each option, official sources, a verification date and a volatility flag.
+
+### Five fixed exam forms
+
+The bank is sized so the practice lab can serve **five non-overlapping 60-question forms (A–E)** at the blueprint weights. Each form takes every fifth question of each domain, so the five forms together use all 300 questions exactly once.
+
+| | d1 | d2 | d3 | d4 | d5 | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Each form (A, B, C, D or E) | 8 | 10 | 20 | 13 | 9 | 60 |
+| All five forms | 40 | 50 | 100 | 65 | 45 | 300 |
+
+Forms are derived from the bank, not stored separately: if the number of questions per domain changes, form sizes change with it, and the lab falls back to random papers if the bank does not hold five complete forms. Random papers remain available and sample proportionally to blueprint weights at 50, 60 or all 300 questions.
 
 | File | Purpose |
 | --- | --- |

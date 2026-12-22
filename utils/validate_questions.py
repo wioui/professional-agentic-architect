@@ -17,6 +17,7 @@ import datetime as dt
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from collections import Counter, defaultdict
@@ -241,6 +242,20 @@ def validate_bank(data: dict) -> tuple[list[str], list[str]]:
             missing = sorted(set(expected) - set(numeric_ids))
             errors.append(f"Question ids must be contiguous paa-001..paa-{max(numeric_ids):03d}; missing {missing}")
 
+    # Blueprint balance: warn when a domain's share of the bank drifts from its weight.
+    blueprint_domains = (data.get("blueprint") or {}).get("domains") or []
+    if len(questions) >= 20 and blueprint_domains:
+        for d in blueprint_domains:
+            if not isinstance(d, dict) or d.get("id") not in count_by_domain:
+                continue
+            share = 100.0 * count_by_domain[d["id"]] / len(questions)
+            weight = d.get("weight")
+            if isinstance(weight, (int, float)) and abs(share - weight) > 2.0:
+                warnings.append(
+                    f"{d['id']} holds {share:.1f}% of the bank ({count_by_domain[d['id']]} questions) "
+                    f"vs a {weight}% blueprint weight"
+                )
+
     # Duplicate option set check (only if at least 2 options share text, not exact match)
     seen_pairs: dict[tuple, str] = {}
     for index, q in enumerate(questions):
@@ -266,14 +281,22 @@ def validate_bank(data: dict) -> tuple[list[str], list[str]]:
 
 
 def check_url(url: str) -> tuple[str, int, str]:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            return url, response.status, ""
-    except urllib.error.HTTPError as exc:
-        return url, exc.code, str(exc)
-    except Exception as exc:  # noqa: BLE001 - network diagnostics
-        return url, 0, str(exc)
+    """Fetch a URL, retrying transient throttles and server errors a few times."""
+    last_status, last_detail = 0, ""
+    for attempt in range(3):
+        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return url, response.status, ""
+        except urllib.error.HTTPError as exc:
+            last_status, last_detail = exc.code, str(exc)
+            if exc.code not in (429, 500, 502, 503, 504):
+                return url, exc.code, str(exc)
+        except Exception as exc:  # noqa: BLE001 - network diagnostics
+            last_status, last_detail = 0, str(exc)
+        if attempt < 2:
+            time.sleep(2 ** (attempt + 1))
+    return url, last_status, last_detail
 
 
 def main() -> int:

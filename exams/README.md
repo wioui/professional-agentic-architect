@@ -4,7 +4,7 @@ This directory holds the question banks and exam notes.
 
 | Exam | Code | Title | Questions | Domains |
 | --- | --- | --- | ---: | ---: |
-| [paa](paa/) | `paa` | Google Cloud Professional Agentic Architect | 100 | 5 |
+| [paa](paa/) | `paa` | Google Cloud Professional Agentic Architect | 300 | 5 |
 
 ## Files
 

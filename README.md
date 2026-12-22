@@ -1,15 +1,15 @@
 <div align="center">
 
-![Professional Agentic Architect — 100 scenario questions, timed exam, study guide](assets/readme/banner.svg)
+![Professional Agentic Architect — 300 scenario questions, five timed exam forms, study guide](assets/readme/banner.svg)
 
-[![Practice questions](https://img.shields.io/badge/practice_questions-100-4f46e5?style=flat-square)](exams/paa/questions.en.json)
+[![Practice questions](https://img.shields.io/badge/practice_questions-300-4f46e5?style=flat-square)](exams/paa/questions.en.json)
 [![Explained answers](https://img.shields.io/badge/answers-explained_for_every_option-0f766e?style=flat-square)](#how-every-question-works)
 [![Timed exam](https://img.shields.io/badge/timed_exam-50_or_60_questions_·_120_min-f59e0b?style=flat-square)](practice/index.html)
 [![Study guide](https://img.shields.io/badge/study_guide-5_domains-1e293b?style=flat-square)](guide_en.md)
 [![Offline](https://img.shields.io/badge/works-offline-334155?style=flat-square)](#run-it-locally)
 
 **A free, community-maintained study kit for the Google Cloud Professional Agentic Architect certification (PAA).**
-100 scenario questions with explained answers, a 120-minute timed exam at the real blueprint weights, a domain-by-domain study guide, and an offline practice lab that runs in your browser with no sign-up.
+300 scenario questions with explained answers, five non-overlapping 60-question mock exams at the real blueprint weights, a domain-by-domain study guide, and an offline practice lab that runs in your browser with no sign-up.
 
 [**▶ Open the practice lab**](practice/index.html) · [**Read the study guide**](guide_en.md) · [**Browse the question bank**](exams/paa/questions.en.json) · [**Exam blueprint**](exams/paa/README.md)
 
@@ -24,7 +24,7 @@
 | Folder | What it contains |
 | --- | --- |
 | [`practice/`](practice/) | A single-file offline practice lab: practice mode, timed exam, review missed, flagged questions, per-domain readiness, dark mode. No build step, no dependencies, no tracking. |
-| [`exams/paa/`](exams/paa/) | The 100-question bank (`questions.en.json`), a generated readable version (`practice.en.md`) and the domain blueprint. |
+| [`exams/paa/`](exams/paa/) | The 300-question bank (`questions.en.json`), a generated readable version (`practice.en.md`) and the domain blueprint. |
 | [`guide_en.md`](guide_en.md) | The full study guide: exam mechanics, the five domains, service comparisons, architecture signals and common traps. |
 | [`exams/questions.schema.json`](exams/questions.schema.json) | The JSON Schema the question bank follows. |
 | [`utils/`](utils/) | Python 3 standard-library scripts: validate the bank (optionally checking every source URL), build the practice data file and regenerate `practice.en.md`. |
@@ -32,17 +32,17 @@
 
 ### A look at the practice lab
 
-| Answer a question, then learn why every option is right or wrong | Finish a timed exam and see accuracy by domain |
+| Answer a question, then learn why every option is right or wrong | Pick a fixed form (A–E) or a random paper and set the timer |
 | --- | --- |
-| [![A practice question after answering: the correct option is green, the chosen wrong option is red, and every option has an explanation](assets/readme/practice-question.png)](practice/index.html) | [![Exam results: 78% score, 39 of 50 correct, with a per-domain accuracy breakdown](assets/readme/practice-results.png)](practice/index.html) |
-
-[![Practice lab home: readiness stats, quick actions and five domain cards weighted to the blueprint](assets/readme/practice-home.png)](practice/index.html)
+| [![A practice question after answering: the correct option is green, the chosen wrong option is red, and every option has an explanation](assets/readme/practice-question.png)](practice/index.html) | [![Timed exam setup: Form A selected from five fixed 60-question forms, with a 300-question bank and blueprint-weighted domains](assets/readme/practice-exam.png)](practice/index.html) |
+| **Finish a timed exam and see accuracy by domain** | **Track readiness across all 300 questions** |
+| [![Exam results: 78% score, 39 of 50 correct, with a per-domain accuracy breakdown](assets/readme/practice-results.png)](practice/index.html) | [![Practice lab home: readiness stats for 300 questions, five domain cards with 40, 50, 100, 65 and 45 questions](assets/readme/practice-home.png)](practice/index.html) |
 
 ## Start in three steps
 
 1. **Read the blueprint.** [The exam overview](exams/paa/README.md) maps the five domains and their weights so you know where to spend your time. Domain 3 (Developing custom agents) is a third of the exam.
 2. **Practice on real scenario questions.** Open [`practice/index.html`](practice/index.html) in a browser. Every answer explains why each of the four options is right or wrong and links to the official documentation page it came from. Progress, flagged questions and exam history are saved in your browser's local storage.
-3. **Sit a timed exam.** Take a 50- or 60-question paper at the blueprint weights in 120 minutes, then review by domain and retry only what you missed. If you score below your target, read the matching section of [`guide_en.md`](guide_en.md) before retrying.
+3. **Sit a timed exam.** Choose one of five fixed 60-question forms (A–E, no shared questions) or a random 50-question, 60-question or full-bank (300) paper, at 120 or 60 minutes or untimed. Then review by domain and retry only what you missed. If you score below your target, read the matching section of [`guide_en.md`](guide_en.md) before retrying.
 
 ## Run it locally
 
@@ -82,16 +82,25 @@ A Google Cloud Certified Professional Agentic Architect designs and manages auto
 
 ## Exam blueprint and question bank
 
-Weights are taken from the official exam guide (effective November 2026). The bank is balanced to match them.
+Weights are taken from the official exam guide (effective November 2026). The bank is balanced to match them and is large enough for five non-overlapping 60-question exam forms.
 
 | Domain | Weight | What it tests | Questions in the bank | Study guide |
 | --- | ---: | --- | ---: | --- |
-| **1. Building agents using low-code tools** | 13% | Workflow Builder and CX Agent Studio: pages, transition routes, event handlers, handoffs, triggers, system instructions, prompt templates. Connecting Gemini Enterprise to enterprise data and multimodal content. | 13 | [Section 1](guide_en.md#1-building-agents-using-low-code-tools-13-of-the-exam) |
-| **2. Using coding agents for application development** | 17% | Configuring coding agents with MCP servers, skills and tool access; secure sandboxes (Cloud Workstations, GKE Agent Sandbox, Antigravity); refactoring, runtime optimization and vulnerability patching; Antigravity skills, plugins, hooks, rules, subagents; Agents CLI. | 17 | [Section 2](guide_en.md#2-using-coding-agents-for-application-development-17-of-the-exam) |
-| **3. Developing custom agents** | 33% | Model selection; ADK agents, tools, callbacks, artifacts and plugins; sessions and Memory Bank; RAG, embeddings, vector search and Agent Retrieval; Agent Identity permissions; MCP, A2A and multi-agent orchestration. | 33 | [Section 3](guide_en.md#3-developing-custom-agents-33-of-the-exam) |
-| **4. Evaluating and deploying agentic workflows** | 22% | Golden datasets, synthetic data, Gen AI evaluation service, custom autoraters, ADK evals; tool-trajectory and RAG quality metrics; continuous evaluation; Agent Runtime vs Cloud Run vs GKE; scaling, quotas, cost and observability. | 22 | [Section 4](guide_en.md#4-evaluating-and-deploying-agentic-workflows-22-of-the-exam) |
-| **5. Securing and governing agentic workflows** | 15% | OAuth 2.0 for agent-to-tool calls, Agent Identity, Principal Access Boundary policies, Agent Gateway modes and IAP conditions, Agent Registry, Model Armor, human-in-the-loop guardrails, identity propagation. | 15 | [Section 5](guide_en.md#5-securing-and-governing-agentic-workflows-15-of-the-exam) |
-| **Total** | **100%** | | **100** | |
+| **1. Building agents using low-code tools** | 13% | Workflow Builder and CX Agent Studio: pages, transition routes, event handlers, handoffs, triggers, system instructions, prompt templates. Connecting Gemini Enterprise to enterprise data and multimodal content. | 40 | [Section 1](guide_en.md#1-building-agents-using-low-code-tools-13-of-the-exam) |
+| **2. Using coding agents for application development** | 17% | Configuring coding agents with MCP servers, skills and tool access; secure sandboxes (Cloud Workstations, GKE Agent Sandbox, Antigravity); refactoring, runtime optimization and vulnerability patching; Antigravity skills, plugins, hooks, rules, subagents; Agents CLI. | 50 | [Section 2](guide_en.md#2-using-coding-agents-for-application-development-17-of-the-exam) |
+| **3. Developing custom agents** | 33% | Model selection; ADK agents, tools, callbacks, artifacts and plugins; sessions and Memory Bank; RAG, embeddings, vector search and Agent Retrieval; Agent Identity permissions; MCP, A2A and multi-agent orchestration. | 100 | [Section 3](guide_en.md#3-developing-custom-agents-33-of-the-exam) |
+| **4. Evaluating and deploying agentic workflows** | 22% | Golden datasets, synthetic data, Gen AI evaluation service, custom autoraters, ADK evals; tool-trajectory and RAG quality metrics; continuous evaluation; Agent Runtime vs Cloud Run vs GKE; scaling, quotas, cost and observability. | 65 | [Section 4](guide_en.md#4-evaluating-and-deploying-agentic-workflows-22-of-the-exam) |
+| **5. Securing and governing agentic workflows** | 15% | OAuth 2.0 for agent-to-tool calls, Agent Identity, Principal Access Boundary policies, Agent Gateway modes and IAP conditions, Agent Registry, Model Armor, human-in-the-loop guardrails, identity propagation. | 45 | [Section 5](guide_en.md#5-securing-and-governing-agentic-workflows-15-of-the-exam) |
+| **Total** | **100%** | | **300** | |
+
+### Five fixed exam forms
+
+| | d1 | d2 | d3 | d4 | d5 | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Each form (A, B, C, D or E) | 8 | 10 | 20 | 13 | 9 | 60 |
+| All five forms | 40 | 50 | 100 | 65 | 45 | 300 |
+
+Forms A–E never share a question: each form takes every fifth question within each domain. Together they use the whole bank. Take them in order for a 300-question review, or take one form at a time as a full mock exam. The random paper mode still samples 50, 60 or all 300 questions proportionally to the blueprint.
 
 ### How every question works
 
@@ -110,7 +119,7 @@ The bank is in [`exams/paa/questions.en.json`](exams/paa/questions.en.json); the
 | Feature | What it does |
 | --- | --- |
 | **Practice mode** | Filter by domain, shuffle questions, submit an answer, read the full explanation, follow the source link, flag anything to revisit. Keyboard shortcuts: `1–4` or `A–D` answer, `Enter` next, `F` flag, arrows navigate. |
-| **Timed exam** | Choose 50 questions, 60 questions or the full bank, pick domains, set 120 minutes, 60 minutes or untimed. Papers are sampled proportionally to blueprint weights and answer options are shuffled. The countdown auto-submits, warns under five minutes, and the result shows score, time used and a per-domain breakdown. |
+| **Timed exam** | Pick one of five fixed, non-overlapping 60-question forms (A–E), or a random paper of 50 questions, 60 questions or all 300 questions with optional domain filters. Set 120 minutes, 60 minutes or untimed. Fixed forms and random papers follow blueprint weights; answer options are shuffled. The countdown auto-submits, warns under five minutes, and the result shows score, time used and a per-domain breakdown. |
 | **Review** | Review missed questions from practice, flagged questions, or the entire bank with explanations expanded. |
 | **Readiness** | Per-domain accuracy, overall coverage, best exam score and the last ten exam attempts are stored locally in your browser. Nothing is sent anywhere. |
 | **Themes and accessibility** | Light and dark themes, responsive layout, visible focus states, semantic controls, reduced-motion support, keyboard navigation. |
@@ -185,7 +194,7 @@ Many of these questions are compact on purpose: the right answer often turns on 
 │   ├── questions.schema.json
 │   └── paa/
 │       ├── README.md            # Exam blueprint and study plan
-│       ├── questions.en.json    # Source of truth: 100 questions
+│       ├── questions.en.json    # Source of truth: 300 questions
 │       └── practice.en.md       # Generated readable version
 ├── utils/
 │   ├── validate_questions.py    # Schema, consistency and URL checks

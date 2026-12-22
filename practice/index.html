@@ -482,14 +482,39 @@ function buildExamItems(qids){
     return {qid:qid, order:shuffleArr(["A","B","C","D"]), chosen:null, flagged:false};
   });
 }
+/* Five fixed forms, A-E. Each form takes every fifth question of every domain,
+   so the forms never share a question. With the 300-question bank (40/50/100/65/45)
+   each form holds exactly 8/10/20/13/9 = 60 questions at blueprint weights. */
+var FORM_COUNT = 5;
+var FORM_LETTERS = ["A","B","C","D","E"];
+function fixedFormQids(formIdx){
+  var out = [];
+  DOMAINS.forEach(function(d){
+    var n = 0;
+    QLIST.forEach(function(q){
+      if(q.domain !== d.id) return;
+      if(n % FORM_COUNT === formIdx) out.push(q.id);
+      n++;
+    });
+  });
+  return out;
+}
+function fixedFormAvailable(){
+  var sizes = [];
+  for(var i = 0; i < FORM_COUNT; i++) sizes.push(fixedFormQids(i).length);
+  return sizes.every(function(n){ return n > 0; });
+}
 function startExamSession(cfg){
-  var qids = sampleExamQids(cfg.total, cfg.domainIds);
+  var fixed = typeof cfg.form === "number";
+  var qids = fixed ? fixedFormQids(cfg.form) : sampleExamQids(cfg.total, cfg.domainIds);
   if(!qids.length) return null;
   var now = Date.now();
   var s = {
     startedAt:now, endsAt: cfg.durationSec ? now + cfg.durationSec * 1000 : null,
     durationSec: cfg.durationSec || null, lengthLabel:cfg.lengthLabel,
-    domainIds:cfg.domainIds.slice(), items:buildExamItems(qids), idx:0, phase:"run"
+    form: fixed ? cfg.form : null,
+    domainIds: (fixed ? DOMAINS.map(function(d){ return d.id; }) : cfg.domainIds.slice()),
+    items:buildExamItems(fixed ? qids : shuffleArr(qids)), idx:0, phase:"run"
   };
   saveExamSession(s);
   return s;
@@ -674,7 +699,7 @@ function renderHome(){
     '<div class="card stat-tile"><div class="num">' + st.flaggedIds.length + '</div><div class="lbl">flagged for review</div></div></div>' +
     '<div class="home-actions">' +
     '<a class="btn btn-primary" href="#/practice">Start practice<small>all domains' + (pract && pract.order ? ", resumes" : "") + "</small></a>" +
-    '<a class="btn btn-quiet" href="#/exam">Timed exam<small>50 · 60 · all</small></a>' +
+    '<a class="btn btn-quiet" href="#/exam">Timed exam<small>50 · 60 · Forms A–E</small></a>' +
     '<a class="btn btn-quiet" href="#/review/missed">Review missed<small>' + st.missed.length + "</small></a>" +
     '<a class="btn btn-quiet" href="#/review/flagged">Flagged<small>' + st.flaggedIds.length + "</small></a>" +
     '<a class="btn btn-quiet" href="#/review/all">Browse all<small>' + st.total + " questions</small></a></div>" +
@@ -888,16 +913,34 @@ function renderExamConfig(){
     return '<label class="check-pill"><input type="checkbox" name="exam-domain" value="' + esc(d.id) + '" checked> ' +
       esc(d.id.toUpperCase()) + " — " + esc(d.name) + ' <span class="mono" style="color:var(--muted)">(' + n + ")</span></label>";
   }).join("");
+  var formSize = fixedFormQids(0).length;
+  var formsOk = fixedFormAvailable();
   var html =
     '<h2 style="font-family:var(--serif);margin:.2rem 0 .3rem">Timed exam</h2>' +
     '<p class="section-sub">Configured like the real thing: ' + QLIST.length +
-    " questions currently in the bank. Longer exams sample proportionally to blueprint weights (13 / 17 / 33 / 22 / 15). Answer order is shuffled per question.</p>" +
+    " questions currently in the bank. " +
+    (formsOk
+      ? "Sit one of five fixed, non-overlapping " + formSize + "-question forms at blueprint weights, or a random paper sampled proportionally to blueprint weights (13 / 17 / 33 / 22 / 15)."
+      : "Papers are sampled proportionally to blueprint weights (13 / 17 / 33 / 22 / 15).") +
+    " Answer order is shuffled per question.</p>" +
     (existing && existing.items
       ? '<div class="banner" role="status"><p><strong>An exam is already in progress</strong> — ' +
         existing.items.length + " questions" + (existing.endsAt ? ", timer running" : "") +
         '.</p><span style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="btn btn-primary" href="#/exam/run">Resume it</a>' +
         '<button type="button" class="btn btn-danger" data-action="abandon-exam">Abandon it</button></span></div>' : "") +
-    '<form id="exam-form" class="card"><fieldset><legend>Length</legend><div class="radio-row">' +
+    '<form id="exam-form" class="card"><fieldset><legend>Paper</legend><div class="radio-row">' +
+    '<label class="radio-pill"><input type="radio" name="paper" value="random" checked> Random paper</label>' +
+    (formsOk ? FORM_LETTERS.map(function(L, i){
+      return '<label class="radio-pill"><input type="radio" name="paper" value="form' + i + '"> Form ' + L + " (" + fixedFormQids(i).length + " questions)</label>";
+    }).join("") : "") + "</div>" +
+    '<p class="kbd-hint" id="exam-paper-hint">' +
+    (formsOk
+      ? "Forms A–E are five fixed, non-overlapping " + formSize + "-question papers" +
+        (formSize === 60 ? " at blueprint weights (8 / 10 / 20 / 13 / 9)" : "") +
+        ". The random paper samples from all " + QLIST.length + " questions."
+      : "The bank does not hold five complete forms. Use the random paper.") +
+    "</p></fieldset>" +
+    '<fieldset id="exam-length-fieldset"><legend>Length (random paper)</legend><div class="radio-row">' +
     '<label class="radio-pill"><input type="radio" name="length" value="50" checked> 50 questions</label>' +
     '<label class="radio-pill"><input type="radio" name="length" value="60"> 60 questions</label>' +
     '<label class="radio-pill"><input type="radio" name="length" value="all"> All bank questions (' + QLIST.length + ")</label></div>" +
@@ -906,28 +949,64 @@ function renderExamConfig(){
     '<label class="radio-pill"><input type="radio" name="duration" value="7200" checked> 120 minutes (real exam)</label>' +
     '<label class="radio-pill"><input type="radio" name="duration" value="3600"> 60 minutes</label>' +
     '<label class="radio-pill"><input type="radio" name="duration" value="0"> Untimed</label></div></fieldset>' +
-    "<fieldset><legend>Domains</legend><div class=\"radio-row\">" + domChecks + "</div>" +
-    '<p class="kbd-hint">Uncheck a domain to exclude it. With fewer bank questions than the chosen length, the exam uses what is available.</p></fieldset>' +
+    '<fieldset id="exam-domain-fieldset"><legend>Domains (random paper)</legend><div class="radio-row">' + domChecks + "</div>" +
+    '<p class="kbd-hint">Uncheck a domain to exclude it. With fewer bank questions than the chosen length, the exam uses what is available. Fixed forms always include all five domains.</p></fieldset>' +
     '<button type="submit" class="btn btn-primary">Start exam</button> ' +
     '<a class="btn btn-quiet" href="#/">Back home</a></form>' + histHtml;
   render(html);
+  syncExamPaperForm();
+}
+function syncExamPaperForm(){
+  var form = document.getElementById("exam-form");
+  if(!form) return;
+  var picked = form.querySelector('input[name="paper"]:checked');
+  var value = picked ? picked.value : "random";
+  var isFixed = value.indexOf("form") === 0;
+  ["exam-length-fieldset", "exam-domain-fieldset"].forEach(function(id){
+    var fs = document.getElementById(id);
+    if(!fs) return;
+    fs.disabled = isFixed;
+    fs.style.opacity = isFixed ? ".5" : "";
+  });
+  var hint = document.getElementById("exam-paper-hint");
+  if(hint && isFixed){
+    var idx = parseInt(value.replace("form", ""), 10) || 0;
+    hint.textContent = "Form " + FORM_LETTERS[idx] + " is a fixed " + fixedFormQids(idx).length +
+      "-question paper at blueprint weights. Length and domain filters do not apply; choose a timer below.";
+  } else if(hint && picked){
+    var sz = fixedFormQids(0).length;
+    hint.textContent = "Forms A–E are five fixed, non-overlapping " + sz + "-question papers" +
+      (sz === 60 ? " at blueprint weights (8 / 10 / 20 / 13 / 9)" : "") +
+      ". The random paper samples from all " + QLIST.length + " questions.";
+  }
 }
 function startExamFromForm(form){
-  var lenVal = form.querySelector('input[name="length"]:checked');
+  var paperVal = (form.querySelector('input[name="paper"]:checked') || {}).value || "random";
   var durVal = form.querySelector('input[name="duration"]:checked');
-  var domVals = Array.prototype.map.call(
-    form.querySelectorAll('input[name="exam-domain"]:checked'),
-    function(i){ return i.value; });
-  if(!domVals.length){ window.alert("Select at least one domain."); return; }
-  var total = lenVal.value === "all" ? null : parseInt(lenVal.value, 10);
-  var availTotal = QLIST.filter(function(q){ return domVals.indexOf(q.domain) >= 0; }).length;
-  var effective = total == null ? availTotal : Math.min(total, availTotal);
-  var label = (total == null ? availTotal : total) + " questions" + (total != null && total > availTotal ? " (bank has " + availTotal + ")" : "");
   var dur = parseInt(durVal.value, 10) || 0;
-  var s = startExamSession({
-    total: total, durationSec: dur, domainIds: domVals,
-    lengthLabel: label + (dur ? " · " + Math.round(dur / 60) + " min" : " · untimed")
-  });
+  var s, label;
+  if(paperVal.indexOf("form") === 0){
+    var fidx = parseInt(paperVal.replace("form", ""), 10) || 0;
+    var fq = fixedFormQids(fidx);
+    label = "Form " + FORM_LETTERS[fidx] + " · " + fq.length + " questions" + (dur ? " · " + Math.round(dur / 60) + " min" : " · untimed");
+    s = startExamSession({
+      form: fidx, total: null, durationSec: dur,
+      domainIds: DOMAINS.map(function(d){ return d.id; }), lengthLabel: label
+    });
+  } else {
+    var lenVal = form.querySelector('input[name="length"]:checked');
+    var domVals = Array.prototype.map.call(
+      form.querySelectorAll('input[name="exam-domain"]:checked'),
+      function(i){ return i.value; });
+    if(!domVals.length){ window.alert("Select at least one domain."); return; }
+    var total = lenVal.value === "all" ? null : parseInt(lenVal.value, 10);
+    var availTotal = QLIST.filter(function(q){ return domVals.indexOf(q.domain) >= 0; }).length;
+    label = (total == null ? availTotal : total) + " questions" + (total != null && total > availTotal ? " (bank has " + availTotal + ")" : "");
+    s = startExamSession({
+      total: total, durationSec: dur, domainIds: domVals,
+      lengthLabel: label + (dur ? " · " + Math.round(dur / 60) + " min" : " · untimed")
+    });
+  }
   if(!s){ window.alert("No questions available for that selection."); return; }
   location.hash = "#/exam/run";
   renderExamRun();
@@ -1277,6 +1356,7 @@ document.addEventListener("change", function(e){
         : "Uses every question currently in the bank (" + QLIST.length + ").";
     }
   }
+  if(f && e.target.name === "paper") syncExamPaperForm();
 });
 document.addEventListener("keydown", function(e){
   if(e.metaKey || e.ctrlKey || e.altKey) return;
@@ -1360,7 +1440,8 @@ if(typeof document !== "undefined"){
 if(typeof window !== "undefined"){
   window.__PAA_TEST__ = {
     allocateCounts:allocateCounts, scoreExamItems:scoreExamItems,
-    sampleExamQids:sampleExamQids, fmtClock:fmtClock, esc:esc, safeUrl:safeUrl
+    sampleExamQids:sampleExamQids, fixedFormQids:fixedFormQids,
+    fixedFormAvailable:fixedFormAvailable, fmtClock:fmtClock, esc:esc, safeUrl:safeUrl
   };
 }
 </script>

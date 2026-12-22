@@ -36,7 +36,7 @@ Commit the question bank, `practice/data.js` and `exams/paa/practice.en.md` toge
 
 ## Adding a question
 
-1. Pick the next free id (`paa-101`, `paa-102`, ...).
+1. Pick the next free id (`paa-301`, `paa-302`, ...).
 2. Choose the `domain` (`d1`–`d5`) and `topic` (`1.1`–`5.2`) from the [exam guide](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf). The topic's first digit must match the domain number.
 3. Read the official page you will cite. Write a scenario that turns on one constraint or trade-off, then craft three distractors that represent mistakes engineers actually make.
 4. Add the object to `exams/paa/questions.en.json` and run the checks above.
