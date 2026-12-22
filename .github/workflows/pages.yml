@@ -1,0 +1,58 @@
+name: Publish practice lab to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "practice/**"
+      - "exams/paa/questions.en.json"
+      - "README.md"
+      - "guide_en.md"
+      - "index.html"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build generated practice data
+        run: python3 utils/build_practice.py
+
+      - name: Prepare static site
+        run: |
+          mkdir -p _site/practice
+          cp index.html _site/index.html
+          cp practice/index.html _site/practice/index.html
+          cp practice/data.js _site/practice/data.js
+          cp README.md _site/README.md
+          cp guide_en.md _site/guide_en.md
+          cp LICENSE _site/LICENSE
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

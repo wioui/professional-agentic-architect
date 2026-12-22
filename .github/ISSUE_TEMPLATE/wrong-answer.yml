@@ -1,0 +1,42 @@
+name: Wrong answer
+description: Report a question whose answer, explanation or source is wrong or out of date.
+title: "[Wrong answer] paa-XXX: "
+labels: ["wrong-answer"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the bank accurate. Please include the question id and the official page that contradicts the current answer. Do not paste content from a live exam or an official practice test.
+  - type: input
+    id: question-id
+    attributes:
+      label: Question id
+      placeholder: paa-000
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Is the answer wrong, is an explanation inaccurate, or is a source link broken or outdated?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official page that supports your correction
+      placeholder: https://docs.cloud.google.com/...
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: Exact quote or section from the page (optional but very helpful)
+      render: text
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: This correction is based on public documentation, not on recalled content from a real exam.
+          required: true

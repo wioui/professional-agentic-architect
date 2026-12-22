@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Professional Agentic Architect — Practice lab</title>
+<meta name="description" content="Unofficial practice questions for the Google Cloud Professional Agentic Architect exam. Works offline.">
+<style>
+:root{
+  --bg:#f6f2e9; --surface:#fffdf7; --surface2:#ffffff; --ink:#161b30; --muted:#5c6379;
+  --line:#e2dccb; --line2:#d4cdb6; --accent:#4f46e5; --accent2:#0f766e; --accent-ink:#ffffff;
+  --hero:#0d1332; --hero2:#182257; --hero-ink:#eef0ff; --hero-muted:#a9b2d8;
+  --ok:#0e6e4f; --ok-bg:#def3e9; --bad:#b3261e; --bad-bg:#fdecea; --warn:#9a5b00; --warn-bg:#fdf0d5;
+  --flag:#b45309; --radius:14px; --shadow:0 10px 30px rgba(22,27,48,.10),0 2px 6px rgba(22,27,48,.06);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+}
+[data-theme="dark"]{
+  --bg:#0a0e20; --surface:#131a33; --surface2:#182141; --ink:#e9ebf6; --muted:#9aa4c4;
+  --line:#28335a; --line2:#354271; --accent:#818cf8; --accent2:#2dd4bf; --accent-ink:#0d1332;
+  --hero:#080d24; --hero2:#101a42; --ok:#34d399; --ok-bg:#0d2f28; --bad:#f87171; --bad-bg:#3a1714;
+  --warn:#fbbf24; --warn-bg:#33270a; --flag:#f59e0b;
+  --shadow:0 10px 30px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:.6rem 1rem;z-index:99;border:0;border-radius:0 0 10px 0}
+.skip-link:focus{left:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.1rem}
+.mono{font-family:var(--mono)}
+
+/* ---------- header ---------- */
+.topbar{background:linear-gradient(120deg,var(--hero) 0%,var(--hero2) 100%);color:var(--hero-ink);position:sticky;top:0;z-index:50;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.topbar-in{display:flex;align-items:center;gap:1rem;padding:.65rem 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.65rem;color:var(--hero-ink);text-decoration:none;margin-right:auto}
+.brand-mark{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.22rem .55rem;white-space:nowrap}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:1.06rem;letter-spacing:.01em}
+.topnav{display:flex;gap:.25rem;flex-wrap:wrap;align-items:center}
+.topnav a{color:var(--hero-muted);text-decoration:none;padding:.4rem .7rem;border-radius:999px;font-size:.92rem}
+.topnav a:hover,.topnav a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.12)}
+.theme-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:.38rem .75rem;font-size:.85rem}
+.theme-btn:hover{background:rgba(255,255,255,.22)}
+
+/* ---------- hero ---------- */
+.hero{background:
+  radial-gradient(700px 320px at 85% 10%,rgba(45,212,191,.22),transparent 60%),
+  radial-gradient(600px 300px at 8% 100%,rgba(129,140,248,.25),transparent 60%),
+  linear-gradient(125deg,var(--hero) 0%,var(--hero2) 90%);
+  color:var(--hero-ink);border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden;position:relative}
+.hero-grid-bg{position:absolute;inset:0;opacity:.35;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.hero-in{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:2rem;padding:2.6rem 0 2.8rem;align-items:center}
+.hero-eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#7dd3fc}
+[data-theme="dark"] .hero-eyebrow{color:#5eead4}
+.hero h1{font-family:var(--serif);font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.12;margin:.5rem 0 .7rem;font-weight:700}
+.hero p.sub{color:var(--hero-muted);font-size:1.06rem;margin:0 0 1.3rem;max-width:34rem}
+.hero-art{width:100%;height:auto;display:block}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.chip{font-family:var(--mono);font-size:.8rem;border:1px solid rgba(255,255,255,.35);color:var(--hero-ink);border-radius:999px;padding:.3rem .7rem;background:rgba(255,255,255,.08)}
+
+/* ---------- buttons / badges ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border-radius:999px;border:1px solid transparent;padding:.62rem 1.15rem;font-weight:600;text-decoration:none;font-size:.95rem;transition:transform .12s ease,background .12s ease,box-shadow .12s ease;background:var(--surface2);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(120deg,var(--accent),#0d9488);color:#fff;border-color:transparent}
+[data-theme="dark"] .btn-primary{color:#fff}
+.btn-hero{background:#fff;color:#16205c;border-color:#fff}
+.btn-ghost-h{background:transparent;color:var(--hero-ink);border-color:rgba(255,255,255,.5)}
+.btn-ghost-h:hover{background:rgba(255,255,255,.12)}
+.btn-quiet{background:transparent;box-shadow:none;border-color:var(--line2);color:var(--ink)}
+.btn-quiet:hover{background:var(--surface2)}
+.btn-danger{background:transparent;border-color:var(--bad);color:var(--bad);box-shadow:none}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btn small{font-weight:400;opacity:.85}
+.badge{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;border:1px solid var(--line2);border-radius:999px;padding:.18rem .6rem;background:var(--surface2);color:var(--muted)}
+.badge-dom{background:var(--hero);color:#fff;border-color:var(--hero);text-transform:uppercase}
+.badge-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.badge-bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.badge-flag{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+
+/* ---------- layout / cards ---------- */
+main{padding:1.6rem 0 3rem}
+.section-title{font-family:var(--serif);font-size:1.5rem;margin:1.8rem 0 .3rem}
+.section-sub{color:var(--muted);margin:.1rem 0 1.1rem;max-width:44rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.25rem;box-shadow:var(--shadow)}
+.grid-domains{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1rem;margin-top:1rem}
+.domain-card{position:relative;overflow:hidden}
+.domain-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
+.domain-card h3{margin:.2rem 0 .35rem;font-size:1.05rem;line-height:1.35}
+.domain-meta{display:flex;gap:.45rem;flex-wrap:wrap;margin:.55rem 0 .8rem}
+.domain-stats{display:flex;gap:1.2rem;font-size:.88rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.7rem;margin-bottom:.9rem}
+.domain-stats strong{color:var(--ink);font-size:1rem}
+.weight-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:.4rem 0 .2rem}
+.weight-bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px}
+.readiness{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-top:1.2rem}
+.stat-tile{text-align:left}
+.stat-tile .num{font-family:var(--serif);font-size:1.8rem;line-height:1.1}
+.stat-tile .lbl{color:var(--muted);font-size:.85rem}
+.home-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem}
+.link-row{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:1rem;font-size:.92rem}
+.banner{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:.85rem 1.1rem;margin:1.1rem 0}
+.banner p{margin:0}
+.empty-state{text-align:center;padding:2.6rem 1.2rem}
+.empty-state .big{font-family:var(--serif);font-size:1.4rem;margin:.4rem 0}
+
+/* ---------- question views ---------- */
+.q-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1.2rem;align-items:start;margin-top:1.1rem}
+.q-head{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:.8rem}
+.q-head .spacer{flex:1}
+.scenario{font-size:1.02rem;background:var(--surface2);border:1px solid var(--line);border-left:4px solid var(--accent2);border-radius:10px;padding:.95rem 1.05rem;margin:0 0 1rem}
+.question-text{font-weight:700;font-size:1.08rem;margin:.2rem 0 1rem}
+.options{display:grid;gap:.65rem;margin:0;padding:0;list-style:none}
+.opt{width:100%;display:flex;gap:.8rem;align-items:flex-start;text-align:left;background:var(--surface2);border:1.5px solid var(--line2);border-radius:12px;padding:.85rem 1rem;color:var(--ink);transition:border-color .12s ease,background .12s ease}
+.opt:hover{border-color:var(--accent)}
+.opt .letter{flex:none;width:2rem;height:2rem;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--mono);font-size:.9rem}
+.opt .opt-text{flex:1;padding-top:.2rem}
+.opt.is-selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface2))}
+.opt.is-selected .letter{background:var(--accent);color:#fff}
+.opt.is-correct{border-color:var(--ok);background:var(--ok-bg)}
+.opt.is-correct .letter{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.is-wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.is-wrong .letter{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt[disabled]{cursor:default;opacity:1}
+.opt.is-dim{opacity:.62}
+.q-controls{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;margin-top:1.1rem}
+.q-controls .spacer{flex:1}
+.flag-btn[aria-pressed="true"]{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
+.feedback{border-radius:12px;padding:.95rem 1.1rem;margin-top:1.1rem;border:1px solid}
+.feedback p{margin:.15rem 0}
+.feedback.ok{background:var(--ok-bg);border-color:var(--ok)}
+.feedback.bad{background:var(--bad-bg);border-color:var(--bad)}
+.feedback .verdict{font-family:var(--serif);font-size:1.2rem;font-weight:700}
+.explain{margin-top:1.1rem}
+.explain h3{font-family:var(--serif);margin:.2rem 0 .7rem}
+.explain-list{display:grid;gap:.6rem}
+.explain-item{border:1px solid var(--line);border-radius:10px;padding:.75rem .9rem;background:var(--surface2)}
+.explain-item.is-correct{border-color:var(--ok);background:var(--ok-bg)}
+.explain-item.is-wrong{border-color:var(--bad);background:var(--bad-bg)}
+.explain-item .tag{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;margin-left:.5rem}
+.explain-item p{margin:.35rem 0 0}
+.sources{margin-top:1rem;font-size:.9rem;color:var(--muted)}
+.sources ul{margin:.3rem 0;padding-left:1.1rem}
+.progress-track{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .25s ease}
+.side-card{position:sticky;top:76px}
+.side-card h3{margin:.1rem 0 .7rem;font-size:1rem}
+.nav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:.4rem;margin-top:.7rem}
+.nav-btn{position:relative;border:1.5px solid var(--line2);background:var(--surface2);color:var(--ink);border-radius:10px;min-height:42px;font-family:var(--mono);font-size:.85rem}
+.nav-btn.answered{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.nav-btn.flagged::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--flag);border:1.5px solid #fff}
+.nav-btn.current{outline:3px solid var(--accent);outline-offset:1px;font-weight:700}
+.nav-btn.correct{background:var(--ok);border-color:var(--ok);color:#fff}
+.nav-btn.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.nav-legend{display:flex;gap:.9rem;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:.7rem}
+.nav-legend i{display:inline-block;width:.65rem;height:.65rem;border-radius:3px;margin-right:.3rem;vertical-align:-1px}
+.kbd-hint{font-size:.82rem;color:var(--muted);margin-top:.9rem}
+kbd{font-family:var(--mono);font-size:.78rem;background:var(--surface2);border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:.05rem .35rem}
+.field{display:grid;gap:.3rem;margin-bottom:.9rem}
+.field>label,.field>span{font-weight:600;font-size:.92rem}
+.field select,.field input[type="number"]{font:inherit;padding:.55rem .7rem;border-radius:10px;border:1.5px solid var(--line2);background:var(--surface2);color:var(--ink);max-width:22rem}
+.radio-row,.check-row{display:flex;gap:.55rem;flex-wrap:wrap}
+.radio-pill,.check-pill{display:inline-flex;gap:.4rem;align-items:center;border:1.5px solid var(--line2);background:var(--surface2);border-radius:999px;padding:.45rem .85rem;font-size:.92rem;cursor:pointer}
+.radio-pill:has(input:checked),.check-pill:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface2))}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin:0 0 1rem}
+legend{font-weight:700;padding:0 .4rem}
+
+/* ---------- exam ---------- */
+.timer-box{font-family:var(--mono);text-align:center}
+.timer-box .time{font-size:1.9rem;font-weight:700;letter-spacing:.02em}
+.timer-box.warn .time{color:var(--bad)}
+.timer-box .tlabel{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.score-ring{--p:0;width:150px;height:150px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto;background:conic-gradient(var(--accent2) calc(var(--p)*1%),var(--line) 0);position:relative}
+.score-ring::before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--surface)}
+.score-ring>*{position:relative;z-index:1}
+.score-ring .pct{font-family:var(--serif);font-size:2rem;font-weight:700;line-height:1}
+.score-ring .cap{font-size:.78rem;color:var(--muted)}
+table.breakdown{width:100%;border-collapse:collapse;font-size:.93rem}
+table.breakdown th,table.breakdown td{padding:.55rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.breakdown th{color:var(--muted);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
+.mini-bar{height:8px;min-width:90px;background:var(--line);border-radius:99px;overflow:hidden}
+.mini-bar>i{display:block;height:100%;background:var(--accent2)}
+.score-hero{display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:center}
+.history-list{font-size:.9rem;color:var(--muted);margin:.4rem 0 0;padding-left:1.1rem}
+.review-jump-row{display:flex;justify-content:space-between;gap:.7rem;align-items:center;padding:.5rem .2rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+details.q-card{margin-bottom:.9rem}
+details.q-card summary{cursor:pointer;font-weight:600;padding:.35rem 0;list-style-position:outside}
+details.q-card summary:focus-visible{outline-offset:4px}
+.exam-item-card{margin-bottom:1.1rem}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;padding:1.4rem 0 2.2rem;background:var(--surface)}
+footer .wrap{display:grid;gap:.5rem}
+.error-box{border:1.5px dashed var(--bad);background:var(--bad-bg);border-radius:var(--radius);padding:1.4rem;margin-top:1.4rem}
+.error-box code{font-family:var(--mono);background:var(--surface2);padding:.1rem .4rem;border-radius:6px}
+@media (min-width:1040px){
+  .grid-domains{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .hero-in{grid-template-columns:1fr;padding:2rem 0 2.2rem}
+  .hero-art{max-width:420px}
+  .q-layout{grid-template-columns:1fr}
+  .side-card{position:static}
+  .score-hero{grid-template-columns:1fr;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<button class="skip-link" data-action="skip">Skip to main content</button>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#/" aria-label="Professional Agentic Architect — home">
+      <span class="brand-mark">PAA · PRACTICE LAB</span>
+      <span class="brand-name">Professional Agentic Architect</span>
+    </a>
+    <nav class="topnav" aria-label="Practice lab">
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/practice" data-nav="practice">Practice</a>
+      <a href="#/exam" data-nav="exam">Timed exam</a>
+      <a href="#/review/all" data-nav="review">Review</a>
+      <button type="button" class="theme-btn" data-action="theme-toggle" aria-label="Toggle light or dark theme">◐ Theme</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="app" class="wrap" aria-live="off">
+    <p style="padding:2rem 0;color:var(--muted)">Loading practice lab…</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Unofficial community study resource.</strong> Not affiliated with or endorsed by Google. Google Cloud and Gemini are trademarks of Google LLC. Questions are written from public documentation and should be verified against the official sources linked on each question.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+/* ================= utilities (pure, node-testable) ================= */
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function safeUrl(u){
+  if(typeof u !== "string") return null;
+  try{ var p = new URL(u); return (p.protocol === "https:" || p.protocol === "http:") ? u : null; }
+  catch(e){ return null; }
+}
+function shuffleArr(a){
+  var r = a.slice();
+  for(var i = r.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = r[i]; r[i] = r[j]; r[j] = t;
+  }
+  return r;
+}
+function letterOf(i){ return "ABCD"[i] || ""; }
+/* Largest-remainder apportionment. Ties on remainder: smaller blueprint
+   weight first, then domain order. Respects per-domain availability and
+   redistributes capped slots among domains that still have questions.
+   50 -> 7/8/16/11/8 and 60 -> 8/10/20/13/9 for weights 13/17/33/22/15. */
+function allocateCounts(total, doms, avail){
+  var counts = {};
+  doms.forEach(function(d){ counts[d.id] = 0; });
+  total = Math.max(0, Math.floor(total) || 0);
+  function w(d){ var x = +d.weight; return x > 0 ? x : 1; }
+  var remaining = total, guard = 0;
+  while(remaining > 0 && guard++ < 100){
+    var active = doms.filter(function(d){ return counts[d.id] < (avail[d.id] || 0); });
+    if(!active.length) break;
+    var sumW = active.reduce(function(s,d){ return s + w(d); }, 0);
+    var rows = active.map(function(d){
+      var ideal = remaining * w(d) / sumW;
+      var base = Math.floor(ideal);
+      var capLeft = (avail[d.id] || 0) - counts[d.id];
+      var add = Math.min(base, capLeft);
+      return {d:d, rem:ideal - base, add:add, left:capLeft - add};
+    });
+    var used = 0;
+    rows.forEach(function(r){ counts[r.d.id] += r.add; used += r.add; });
+    var leftover = remaining - used;
+    rows.sort(function(a,b){
+      if(b.rem !== a.rem) return b.rem - a.rem;
+      if(w(a.d) !== w(b.d)) return w(a.d) - w(b.d);
+      return doms.indexOf(a.d) - doms.indexOf(b.d);
+    });
+    var progressed = true;
+    while(leftover > 0 && progressed){
+      progressed = false;
+      for(var i = 0; i < rows.length && leftover > 0; i++){
+        if(rows[i].left > 0){ counts[rows[i].d.id]++; rows[i].left--; leftover--; progressed = true; }
+      }
+    }
+    remaining = leftover;
+  }
+  return counts;
+}
+function scoreExamItems(items, byId, domList){
+  var per = {}, i, it, q;
+  (domList || []).forEach(function(d){ per[d.id] = {id:d.id, c:0, t:0}; });
+  var correct = 0;
+  items.forEach(function(item){
+    q = byId[item.qid]; if(!q) return;
+    if(!per[q.domain]) per[q.domain] = {id:q.domain, c:0, t:0};
+    per[q.domain].t++;
+    if(item.chosen && item.chosen === q.answer){ correct++; per[q.domain].c++; }
+  });
+  var total = items.length;
+  var perDomain = Object.keys(per).map(function(k){
+    var p = per[k]; p.pct = p.t ? Math.round(100 * p.c / p.t) : 0; return p;
+  }).filter(function(p){ return p.t > 0; });
+  return {correct:correct, total:total, pct: total ? Math.round(100 * correct / total) : 0, perDomain:perDomain};
+}
+function fmtClock(sec){
+  sec = Math.max(0, Math.round(sec));
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  function p2(n){ return (n < 10 ? "0" : "") + n; }
+  return h > 0 ? h + ":" + p2(m) + ":" + p2(s) : p2(m) + ":" + p2(s);
+}
+function fmtDuration(sec){
+  sec = Math.max(0, Math.round(sec || 0));
+  var m = Math.floor(sec / 60), s = sec % 60;
+  if(m >= 60) return Math.floor(m / 60) + "h " + (m % 60) + "m";
+  return m + "m " + (m % 60 ? s + "s" : "");
+}
+
+/* ================= storage (private-mode safe) ================= */
+var store = {
+  get:function(k, fb){
+    try{ var v = window.localStorage.getItem(k); return v == null ? fb : JSON.parse(v); }
+    catch(e){ return fb; }
+  },
+  set:function(k, v){
+    try{ window.localStorage.setItem(k, JSON.stringify(v)); return true; }
+    catch(e){ return false; }
+  },
+  del:function(k){ try{ window.localStorage.removeItem(k); }catch(e){} }
+};
+var K = {
+  progress:"paa.progress.v1", practice:"paa.practiceSession.v1",
+  exam:"paa.examSession.v1", history:"paa.examHistory.v1",
+  lastExam:"paa.lastExam.v1", theme:"paa.theme.v1"
+};
+
+/* ================= bank access ================= */
+function getBank(){
+  var b = (typeof window !== "undefined") ? window.PAA_BANK : null;
+  if(b && Array.isArray(b.questions)) return b;
+  return null;
+}
+var BANK = null, QMAP = {}, DOMAINS = [], QLIST = [];
+function domainName(id){
+  for(var i = 0; i < DOMAINS.length; i++) if(DOMAINS[i].id === id) return DOMAINS[i].name;
+  return id;
+}
+function domainWeight(id){
+  for(var i = 0; i < DOMAINS.length; i++) if(DOMAINS[i].id === id) return DOMAINS[i].weight;
+  return null;
+}
+function questionsIn(domain){
+  if(!domain || domain === "all") return QLIST.slice();
+  return QLIST.filter(function(q){ return q.domain === domain; });
+}
+function initBank(){
+  BANK = getBank();
+  if(!BANK) return false;
+  QLIST = BANK.questions.filter(function(q){ return q && q.id && q.options; });
+  QMAP = {};
+  QLIST.forEach(function(q){ QMAP[q.id] = q; });
+  if(BANK.blueprint && Array.isArray(BANK.blueprint.domains) && BANK.blueprint.domains.length){
+    DOMAINS = BANK.blueprint.domains.slice();
+  } else {
+    var seen = {};
+    QLIST.forEach(function(q){ if(!seen[q.domain]) seen[q.domain] = true; });
+    DOMAINS = Object.keys(seen).sort().map(function(id){ return {id:id, name:id, weight:0}; });
+  }
+  return QLIST.length > 0;
+}
+
+/* ================= progress ================= */
+function loadProgress(){
+  var p = store.get(K.progress, null);
+  if(!p || typeof p !== "object") p = {answers:{}, flagged:[]};
+  if(!p.answers || typeof p.answers !== "object") p.answers = {};
+  if(!Array.isArray(p.flagged)) p.flagged = [];
+  return p;
+}
+function saveProgress(p){ store.set(K.progress, p); }
+function recordAnswer(qid, chosenOrig){
+  var q = QMAP[qid]; if(!q) return;
+  var p = loadProgress();
+  p.answers[qid] = {chosen:chosenOrig, correct:chosenOrig === q.answer, ts:Date.now()};
+  saveProgress(p);
+}
+function isFlagged(qid){ return loadProgress().flagged.indexOf(qid) >= 0; }
+function toggleFlag(qid){
+  var p = loadProgress(), i = p.flagged.indexOf(qid);
+  if(i >= 0) p.flagged.splice(i, 1); else p.flagged.push(qid);
+  saveProgress(p);
+  return i < 0;
+}
+function overallStats(){
+  var p = loadProgress(), answered = 0, correct = 0;
+  Object.keys(p.answers).forEach(function(qid){
+    if(!QMAP[qid]) return;
+    answered++;
+    if(p.answers[qid].correct) correct++;
+  });
+  return {answered:answered, correct:correct, total:QLIST.length,
+    pct: answered ? Math.round(100 * correct / answered) : 0,
+    missed: QLIST.filter(function(q){ return p.answers[q.id] && !p.answers[q.id].correct; }),
+    flaggedIds: p.flagged.filter(function(id){ return QMAP[id]; })};
+}
+function domainStats(id){
+  var p = loadProgress(), qs = questionsIn(id), a = 0, c = 0;
+  qs.forEach(function(q){ if(p.answers[q.id]){ a++; if(p.answers[q.id].correct) c++; } });
+  return {total:qs.length, answered:a, correct:c, pct: a ? Math.round(100 * c / a) : null};
+}
+function loadHistory(){ var h = store.get(K.history, []); return Array.isArray(h) ? h : []; }
+function bestScore(){
+  var h = loadHistory(), b = null;
+  h.forEach(function(x){ if(typeof x.pct === "number" && (b == null || x.pct > b)) b = x.pct; });
+  return b;
+}
+
+/* ================= practice session ================= */
+function newPracticeSession(domain, shuffleOn, customOrder, customLabel){
+  var order;
+  if(customOrder && customOrder.length) order = shuffleOn ? shuffleArr(customOrder) : customOrder.slice();
+  else {
+    order = questionsIn(domain).map(function(q){ return q.id; });
+    if(shuffleOn) order = shuffleArr(order);
+  }
+  var s = {domain:domain || "all", shuffle:!!shuffleOn, order:order, idx:0,
+           pending:{}, submitted:{}, customLabel:customLabel || null};
+  store.set(K.practice, s);
+  return s;
+}
+function loadPracticeSession(){ return store.get(K.practice, null); }
+function savePracticeSession(s){ store.set(K.practice, s); }
+function resolvePracticeSession(params){
+  var existing = loadPracticeSession();
+  var reqDomain = params.get("domain"), reqShuffle = params.get("shuffle");
+  var orderOk = existing && Array.isArray(existing.order) &&
+    existing.order.some(function(id){ return QMAP[id]; });
+  if(orderOk && reqDomain == null && reqShuffle == null) return existing;
+  if(orderOk && (reqDomain == null || existing.domain === reqDomain) &&
+     (reqShuffle == null || !!existing.shuffle === (reqShuffle === "1"))) return existing;
+  var dom = reqDomain || (existing && existing.domain) || "all";
+  var shuf = reqShuffle != null ? reqShuffle === "1" : false;
+  if(dom !== "all" && !DOMAINS.some(function(d){ return d.id === dom; })) dom = "all";
+  return newPracticeSession(dom, shuf, null, null);
+}
+
+/* ================= exam ================= */
+function loadExamSession(){ return store.get(K.exam, null); }
+function saveExamSession(s){ if(s) store.set(K.exam, s); }
+function sampleExamQids(desiredTotal, selectedIds){
+  var doms = DOMAINS.filter(function(d){ return selectedIds.indexOf(d.id) >= 0; });
+  var avail = {}, pool = {};
+  doms.forEach(function(d){ avail[d.id] = 0; pool[d.id] = []; });
+  QLIST.forEach(function(q){ if(pool[q.domain]){ pool[q.domain].push(q.id); avail[q.domain]++; } });
+  var totalAvail = doms.reduce(function(s,d){ return s + avail[d.id]; }, 0);
+  var total = desiredTotal == null ? totalAvail : Math.min(desiredTotal, totalAvail);
+  var alloc = allocateCounts(total, doms, avail);
+  var picks = [];
+  doms.forEach(function(d){
+    var shuffled = shuffleArr(pool[d.id]);
+    for(var i = 0; i < (alloc[d.id] || 0) && i < shuffled.length; i++) picks.push(shuffled[i]);
+  });
+  return shuffleArr(picks);
+}
+function buildExamItems(qids){
+  return qids.map(function(qid){
+    return {qid:qid, order:shuffleArr(["A","B","C","D"]), chosen:null, flagged:false};
+  });
+}
+function startExamSession(cfg){
+  var qids = sampleExamQids(cfg.total, cfg.domainIds);
+  if(!qids.length) return null;
+  var now = Date.now();
+  var s = {
+    startedAt:now, endsAt: cfg.durationSec ? now + cfg.durationSec * 1000 : null,
+    durationSec: cfg.durationSec || null, lengthLabel:cfg.lengthLabel,
+    domainIds:cfg.domainIds.slice(), items:buildExamItems(qids), idx:0, phase:"run"
+  };
+  saveExamSession(s);
+  return s;
+}
+function examRemainingSec(s, now){
+  if(!s || !s.endsAt) return null;
+  return Math.max(0, Math.floor((s.endsAt - (now || Date.now())) / 1000));
+}
+function finalizeExam(reason){
+  var s = loadExamSession();
+  if(!s || !Array.isArray(s.items)) return null;
+  var finishedAt = Date.now();
+  var elapsed = Math.floor((finishedAt - s.startedAt) / 1000);
+  if(s.durationSec) elapsed = Math.min(elapsed, s.durationSec);
+  var scored = scoreExamItems(s.items, QMAP, DOMAINS);
+  var result = {
+    finishedAt:finishedAt, reason:reason || "submitted", items:s.items,
+    lengthLabel:s.lengthLabel, durationSec:s.durationSec, elapsedSec:elapsed,
+    correct:scored.correct, total:scored.total, pct:scored.pct, perDomain:scored.perDomain
+  };
+  var hist = loadHistory();
+  hist.unshift({ts:finishedAt, pct:scored.pct, correct:scored.correct, total:scored.total, lengthLabel:s.lengthLabel});
+  store.set(K.history, hist.slice(0, 10));
+  store.set(K.lastExam, result);
+  store.del(K.exam);
+  return result;
+}
+function checkExamExpiry(){
+  var s = loadExamSession();
+  if(s && s.endsAt && Date.now() >= s.endsAt){
+    var r = finalizeExam("time");
+    var route = parseRoute();
+    if(r && (route.name === "exam-run" || route.name === "exam-review")) renderRoute(true);
+    return r;
+  }
+  return null;
+}
+
+/* ================= shared render helpers ================= */
+var appEl = null;
+function sourcesHtml(q){
+  if(!q.sources || !q.sources.length) return "";
+  var items = q.sources.map(function(s){
+    var url = safeUrl(s.url);
+    var label = esc(s.section || "Documentation");
+    if(url) return '<li><a href="' + esc(url) + '" target="_blank" rel="noopener">' + label + "</a></li>";
+    return "<li>" + label + "</li>";
+  }).join("");
+  var verified = q.verified_on ? ' · Verified ' + esc(q.verified_on) : "";
+  return '<div class="sources"><strong>Sources</strong><ul>' + items + "</ul>" +
+    (verified ? '<span class="mono">' + verified.replace(/^ · /, "") + "</span>" : "") + "</div>";
+}
+function domainBadges(q){
+  var w = domainWeight(q.domain);
+  return '<span class="badge badge-dom">' + esc(q.domain) + (w != null ? " · " + esc(w) + "%" : "") + "</span>" +
+    '<span class="badge">' + esc(domainName(q.domain)) + "</span>" +
+    (q.topic ? '<span class="badge mono">Topic ' + esc(q.topic) + "</span>" : "") +
+    '<span class="badge mono">' + esc(q.id) + "</span>";
+}
+function explanationsHtml(q, order, chosenOrig){
+  var list = order.map(function(orig, i){
+    var label = (order.length === 4 && order.join("") !== "ABCD" && arguments.length > 3) ? "" : orig;
+    var isCorrect = orig === q.answer;
+    var isChosenWrong = chosenOrig && chosenOrig === orig && !isCorrect;
+    var cls = isCorrect ? " is-correct" : (isChosenWrong ? " is-wrong" : "");
+    var tag = isCorrect ? '<span class="tag" style="color:var(--ok)">correct answer</span>'
+      : (isChosenWrong ? '<span class="tag" style="color:var(--bad)">your answer</span>'
+      : '<span class="tag" style="color:var(--muted)">incorrect</span>');
+    return '<div class="explain-item' + cls + '"><strong>' + esc(label) +
+      '.</strong>' + tag + "<p>" + esc((q.explanations || {})[orig] || "") + "</p></div>";
+  }).join("");
+  return '<div class="explain"><h3>Why each option is right or wrong</h3><div class="explain-list">' + list + "</div></div>";
+}
+/* explanations for exam review, where display letters differ from originals */
+function explanationsHtmlDisplay(q, item){
+  var list = item.order.map(function(orig, dispIdx){
+    var disp = letterOf(dispIdx);
+    var isCorrect = orig === q.answer;
+    var isChosenWrong = item.chosen === orig && !isCorrect;
+    var cls = isCorrect ? " is-correct" : (isChosenWrong ? " is-wrong" : "");
+    var tag = isCorrect ? '<span class="tag" style="color:var(--ok)">correct</span>'
+      : (isChosenWrong ? '<span class="tag" style="color:var(--bad)">your answer</span>'
+      : '<span class="tag" style="color:var(--muted)">incorrect</span>');
+    var origNote = orig !== disp ? ' <span class="mono" style="color:var(--muted);font-size:.78rem">(original option ' + esc(orig) + ")</span>" : "";
+    return '<div class="explain-item' + cls + '"><strong>' + esc(disp) + ".</strong>" + tag + origNote +
+      "<p>" + esc((q.explanations || {})[orig] || "") + "</p></div>";
+  }).join("");
+  return '<div class="explain"><h3>Why each option is right or wrong</h3><div class="explain-list">' + list + "</div></div>";
+}
+function progressBar(answered, total, label){
+  var pct = total ? Math.round(100 * answered / total) : 0;
+  return '<div class="progress-track" role="progressbar" aria-valuenow="' + pct +
+    '" aria-valuemin="0" aria-valuemax="100" aria-label="' + esc(label || "Progress") +
+    '"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
+}
+function navLegendPractice(){
+  return '<div class="nav-legend"><span><i style="background:var(--accent2)"></i>Answered</span>' +
+    '<span><i style="background:var(--warn-bg);border:1px solid var(--flag)"></i>Flagged ●</span>' +
+    '<span><i style="background:var(--surface);border:1.5px solid var(--accent)"></i>Current</span></div>';
+}
+function setNav(route){
+  document.querySelectorAll("[data-nav]").forEach(function(a){
+    if(a.getAttribute("data-nav") === route) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+}
+function render(html, preserveScroll){
+  var y = preserveScroll ? window.scrollY : 0;
+  appEl.innerHTML = html;
+  if(preserveScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
+}
+function missingBankHtml(stage){
+  return '<div class="error-box" role="alert"><h2 style="margin-top:0;font-family:var(--serif)">Question bank not loaded</h2>' +
+    "<p>The practice lab could not find <code>window.PAA_BANK</code>. The file <code>data.js</code> next to this page is missing or failed to load" +
+    (stage ? " (" + esc(stage) + ")" : "") + ".</p>" +
+    "<p>Generate it from the repository root, then reload this page:</p>" +
+    '<p><code>python3 utils/build_practice.py</code></p>' +
+    "<p>This writes <code>practice/data.js</code> from <code>exams/paa/questions.en.json</code>. " +
+    'If you are browsing on GitHub Pages, make sure <code>practice/data.js</code> is committed alongside <code>practice/index.html</code>.</p></div>';
+}
+
+/* ================= home ================= */
+function renderHome(){
+  setNav("home");
+  var st = overallStats(), best = bestScore();
+  var exam = loadExamSession();
+  var pract = loadPracticeSession();
+  var domainCards = DOMAINS.map(function(d){
+    var ds = domainStats(d.id);
+    var acc = ds.pct == null ? "Not attempted" : ds.pct + "%";
+    return '<article class="card domain-card">' +
+      '<span class="badge badge-dom">' + esc(d.id) + "</span>" +
+      "<h3>" + esc(d.name) + "</h3>" +
+      '<div class="domain-meta"><span class="badge mono">' + esc(d.weight) + "% of exam</span>" +
+      '<span class="badge mono">' + ds.total + " questions</span></div>" +
+      '<div class="weight-bar" role="img" aria-label="Blueprint weight ' + esc(d.weight) + ' percent"><i style="width:' + Math.min(100, +d.weight || 0) + '%"></i></div>' +
+      '<div class="domain-stats"><span><strong>' + esc(acc) + "</strong><br>accuracy</span>" +
+      "<span><strong>" + ds.answered + " / " + ds.total + "</strong><br>attempted</span></div>" +
+      '<a class="btn btn-quiet" href="#/practice?domain=' + esc(d.id) + '">Practice this domain</a></article>';
+  }).join("");
+  var bpVersion = BANK.blueprint && BANK.blueprint.version ? "Blueprint v" + BANK.blueprint.version : "";
+  var bpSource = BANK.blueprint && safeUrl(BANK.blueprint.source);
+  var heroArt =
+    '<svg class="hero-art" viewBox="0 0 440 240" role="img" aria-label="Diagram of agents connected as nodes passing work to each other">' +
+    '<defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs>' +
+    '<g stroke="url(#lg1)" stroke-width="1.6" opacity=".75">' +
+    '<line x1="70" y1="55" x2="185" y2="115"/><line x1="185" y1="115" x2="320" y2="60"/>' +
+    '<line x1="185" y1="115" x2="130" y2="195"/><line x1="185" y1="115" x2="335" y2="170"/>' +
+    '<line x1="320" y1="60" x2="335" y2="170"/></g>' +
+    '<g font-family="ui-monospace,monospace" font-size="11" fill="#eef0ff" text-anchor="middle">' +
+    '<circle cx="70" cy="55" r="26" fill="#182257" stroke="#818cf8" stroke-width="1.6"/><text x="70" y="59">INPUT</text>' +
+    '<circle cx="185" cy="115" r="32" fill="#4f46e5" stroke="#a5b4fc" stroke-width="1.6"/><text x="185" y="112">SUPERVISOR</text><text x="185" y="126" font-size="9" fill="#c7d2fe">AGENT</text>' +
+    '<circle cx="320" cy="60" r="26" fill="#0f766e" stroke="#5eead4" stroke-width="1.6"/><text x="320" y="64">TOOLS</text>' +
+    '<circle cx="130" cy="195" r="24" fill="#182257" stroke="#2dd4bf" stroke-width="1.6"/><text x="130" y="199">MEMORY</text>' +
+    '<circle cx="335" cy="170" r="26" fill="#182257" stroke="#818cf8" stroke-width="1.6"/><text x="335" y="174">OUTPUT</text></g></svg>';
+  var resumeExam = exam && exam.items && exam.items.length
+    ? '<div class="banner" role="status"><p><strong>Timed exam in progress</strong> — ' +
+      exam.items.filter(function(i){ return i.chosen; }).length + " of " + exam.items.length +
+      " answered." + (exam.endsAt ? " Time keeps running while you are away from it." : "") +
+      '</p><span style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="btn btn-primary" href="#/exam/run">Resume exam</a>' +
+      '<button type="button" class="btn btn-danger" data-action="abandon-exam">Abandon</button></span></div>' : "";
+  var html =
+    '<section class="hero" style="border-radius:0 0 var(--radius) var(--radius);margin:-1.6rem -1.1rem 0;padding:0 1.1rem">' +
+    '<div class="hero-grid-bg" aria-hidden="true"></div><div class="hero-in">' +
+    "<div><p class=\"hero-eyebrow\">Unofficial study lab · works offline</p>" +
+    "<h1>Professional Agentic Architect</h1>" +
+    '<p class="sub">Rehearse the real exam’s style: long scenarios, four options, one defensible answer — then learn why every other option fails.</p>' +
+    '<div class="chips"><span class="chip">50–60 questions</span><span class="chip">120 minutes</span><span class="chip">5 domains</span>' +
+    (bpVersion ? '<span class="chip">' + esc(bpVersion) + "</span>" : "") + "</div>" +
+    '<div class="home-actions" style="margin-top:0">' +
+    '<a class="btn btn-hero" href="#/practice">Start practice</a>' +
+    '<a class="btn btn-ghost-h" href="#/exam">Timed exam</a></div></div>' +
+    "<div>" + heroArt + "</div></div></section>" +
+    resumeExam +
+    '<h2 class="section-title">Your readiness</h2><p class="section-sub">Saved on this device only — nothing leaves your browser.' +
+    (pract && pract.order && pract.order.length ? ' Your last practice session will resume where you left it.' : "") + "</p>" +
+    '<div class="readiness">' +
+    '<div class="card stat-tile"><div class="num">' + st.answered + " / " + st.total + '</div><div class="lbl">questions answered</div></div>' +
+    '<div class="card stat-tile"><div class="num">' + (st.answered ? st.pct + "%" : "—") + '</div><div class="lbl">overall accuracy</div></div>' +
+    '<div class="card stat-tile"><div class="num">' + (best == null ? "—" : best + "%") + '</div><div class="lbl">best exam score</div></div>' +
+    '<div class="card stat-tile"><div class="num">' + st.missed.length + '</div><div class="lbl">missed to review</div></div>' +
+    '<div class="card stat-tile"><div class="num">' + st.flaggedIds.length + '</div><div class="lbl">flagged for review</div></div></div>' +
+    '<div class="home-actions">' +
+    '<a class="btn btn-primary" href="#/practice">Start practice<small>all domains' + (pract && pract.order ? ", resumes" : "") + "</small></a>" +
+    '<a class="btn btn-quiet" href="#/exam">Timed exam<small>50 · 60 · all</small></a>' +
+    '<a class="btn btn-quiet" href="#/review/missed">Review missed<small>' + st.missed.length + "</small></a>" +
+    '<a class="btn btn-quiet" href="#/review/flagged">Flagged<small>' + st.flaggedIds.length + "</small></a>" +
+    '<a class="btn btn-quiet" href="#/review/all">Browse all<small>' + st.total + " questions</small></a></div>" +
+    '<h2 class="section-title">Practice by domain</h2>' +
+    '<p class="section-sub">Weights match the official blueprint. Accuracy updates as you answer in practice mode.</p>' +
+    '<div class="grid-domains">' + domainCards + "</div>" +
+    '<div class="link-row"><a href="../guide_en.md">Read the study guide</a>' +
+    (bpSource ? '<a href="' + esc(bpSource) + '" target="_blank" rel="noopener">Official exam guide (PDF)</a>' : "") +
+    '<a href="../README.md">Repository README</a></div>';
+  render(html);
+}
+
+/* ================= practice ================= */
+function renderPractice(params, preserve){
+  setNav("practice");
+  var s = resolvePracticeSession(params || new URLSearchParams());
+  s.order = s.order.filter(function(id){ return QMAP[id]; });
+  if(!s.order.length){
+    render('<div class="card empty-state"><p aria-hidden="true" style="font-size:2rem;margin:0">◎</p>' +
+      '<p class="big">No questions in this selection</p><p>Try another domain, or start over with all domains.</p>' +
+      '<p><a class="btn btn-primary" href="#/practice?domain=all">Practice all domains</a></p></div>');
+    return;
+  }
+  if(s.idx < 0) s.idx = 0;
+  if(s.idx >= s.order.length) s.idx = s.order.length - 1;
+  savePracticeSession(s);
+  var q = QMAP[s.order[s.idx]];
+  var submitted = (s.submitted || {})[q.id] || null;
+  var pending = submitted ? submitted : ((s.pending || {})[q.id] || null);
+  var flagged = isFlagged(q.id);
+  var prog = loadProgress();
+  var isCorrect = submitted ? submitted === q.answer : null;
+  var sessionAnswered = s.order.filter(function(id){ return s.submitted[id]; }).length;
+  var sessionCorrect = s.order.filter(function(id){ return s.submitted[id] && s.submitted[id] === QMAP[id].answer; }).length;
+
+  var opts = ["A","B","C","D"].map(function(letter){
+    var cls = "opt", extra = "", dis = "";
+    if(submitted){
+      dis = " disabled";
+      if(letter === q.answer) cls += " is-correct";
+      else if(letter === submitted) cls += " is-wrong";
+      else cls += " is-dim";
+    } else if(letter === pending) cls += " is-selected";
+    var mark = "";
+    if(submitted && letter === q.answer) mark = ' <span class="badge badge-ok">correct</span>';
+    if(submitted && letter === submitted && letter !== q.answer) mark = ' <span class="badge badge-bad">your answer</span>';
+    return '<li><button type="button" class="' + cls + '" data-action="p-opt" data-letter="' + letter + '"' + dis +
+      ' aria-pressed="' + (pending === letter && !submitted) + '"><span class="letter">' + letter + "</span>" +
+      '<span class="opt-text">' + esc(q.options[letter]) + mark + "</span></button></li>";
+  }).join("");
+
+  var feedback = "";
+  if(submitted){
+    feedback = '<div class="feedback ' + (isCorrect ? "ok" : "bad") + '" role="status" aria-live="polite">' +
+      '<p class="verdict">' + (isCorrect ? "Correct." : "Not quite.") + "</p><p>" +
+      (isCorrect ? "You chose <strong>" + esc(submitted) + "</strong> — the correct answer."
+        : "You chose <strong>" + esc(submitted) + "</strong>; the correct answer is <strong>" + esc(q.answer) + "</strong>.") +
+      "</p></div>" + explanationsHtml(q, ["A","B","C","D"], submitted) + sourcesHtml(q);
+  }
+
+  var navBtns = s.order.map(function(id, i){
+    var qs = QMAP[id];
+    var cls = "nav-btn";
+    var sub = s.submitted[id];
+    if(sub) cls += sub === qs.answer ? " correct" : " wrong";
+    if(prog.flagged.indexOf(id) >= 0) cls += " flagged";
+    if(i === s.idx) cls += " current";
+    return '<button type="button" class="' + cls + '" data-action="p-nav" data-idx="' + i +
+      '" aria-label="Question ' + (i + 1) + ", " + esc(id) + (sub ? (sub === qs.answer ? ", answered correctly" : ", answered incorrectly") : ", unanswered") +
+      (prog.flagged.indexOf(id) >= 0 ? ", flagged" : "") + '"' + (i === s.idx ? ' aria-current="true"' : "") + ">" + (i + 1) + "</button>";
+  }).join("");
+
+  var domainOptions = '<option value="all"' + (s.domain === "all" ? " selected" : "") + ">All domains</option>" +
+    DOMAINS.map(function(d){
+      return '<option value="' + esc(d.id) + '"' + (s.domain === d.id ? " selected" : "") + ">" +
+        esc(d.id.toUpperCase()) + " — " + esc(d.name) + "</option>";
+    }).join("");
+
+  var html =
+    '<div class="q-head" style="margin-top:.2rem"><h2 style="font-family:var(--serif);margin:.1rem .6rem .1rem 0">Practice</h2>' +
+    (s.customLabel ? '<span class="badge badge-flag">' + esc(s.customLabel) + "</span>" : "") +
+    '<span class="badge mono">Question ' + (s.idx + 1) + " of " + s.order.length + "</span>" +
+    '<span class="badge">' + sessionAnswered + " answered · " + sessionCorrect + " correct</span>" +
+    '<span class="spacer"></span>' +
+    '<button type="button" class="btn btn-quiet flag-btn" data-action="p-flag-toggle" aria-pressed="' + flagged + '">' +
+    (flagged ? "⚑ Flagged" : "⚑ Flag for review") + "</button></div>" +
+    progressBar(sessionAnswered, s.order.length, "Practice progress") +
+    '<div class="q-layout"><section class="card" aria-label="Current question">' +
+    '<div class="q-head">' + domainBadges(q) + "</div>" +
+    '<p class="scenario">' + esc(q.scenario) + "</p>" +
+    '<p class="question-text">' + esc(q.question) + "</p>" +
+    '<ol class="options" aria-label="Answer options">' + opts + "</ol>" +
+    '<div aria-live="polite">' + feedback + "</div>" +
+    '<div class="q-controls">' +
+    '<button type="button" class="btn btn-quiet" data-action="p-prev"' + (s.idx === 0 ? " disabled" : "") + ">← Previous</button>" +
+    (submitted
+      ? (s.idx < s.order.length - 1
+          ? '<button type="button" class="btn btn-primary" data-action="p-next">Next question →</button>'
+          : '<a class="btn btn-primary" href="#/review/missed">Finish — review missed</a>')
+      : '<button type="button" class="btn btn-primary" data-action="p-submit"' + (pending ? "" : " disabled") + ">Submit answer</button>") +
+    '<span class="spacer"></span>' +
+    '<button type="button" class="btn btn-danger" data-action="reset-progress">Reset progress</button></div>' +
+    '<p class="kbd-hint">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> answer instantly · <kbd>Enter</kbd> next · <kbd>F</kbd> flag · <kbd>←</kbd>/<kbd>→</kbd> move</p>' +
+    "</section>" +
+    '<aside class="card side-card" aria-label="Session controls and question navigator">' +
+    '<h3>Session</h3><form id="practice-form">' +
+    '<div class="field"><label for="p-domain">Domain</label><select id="p-domain" name="domain">' + domainOptions + "</select></div>" +
+    '<label class="check-pill" style="margin-bottom:.9rem"><input type="checkbox" id="p-shuffle" name="shuffle"' +
+    (s.shuffle ? " checked" : "") + "> Shuffle questions</label>" +
+    '<div><button type="submit" class="btn btn-quiet">Restart with these settings</button></div></form>' +
+    "<h3 style=\"margin-top:1.3rem\">Question navigator</h3>" + progressBar(sessionAnswered, s.order.length, "Answered") +
+    '<div class="nav-grid">' + navBtns + "</div>" + navLegendPractice() +
+    '<p class="kbd-hint">Progress auto-saves on this device. Refreshing resumes this session.</p>' +
+    "</aside></div>";
+  render(html, preserve);
+}
+function practiceSubmit(letter){
+  var s = loadPracticeSession(); if(!s) return;
+  var q = QMAP[s.order[s.idx]]; if(!q || s.submitted[q.id]) return;
+  s.submitted[q.id] = letter;
+  if(s.pending) delete s.pending[q.id];
+  savePracticeSession(s);
+  recordAnswer(q.id, letter);
+  renderPractice(currentParams(), true);
+  var fb = appEl.querySelector(".feedback");
+  if(fb) fb.scrollIntoView({block:"nearest"});
+}
+function practiceGo(idx){
+  var s = loadPracticeSession(); if(!s) return;
+  s.idx = Math.max(0, Math.min(s.order.length - 1, idx));
+  savePracticeSession(s);
+  renderPractice(currentParams(), false);
+  var h = appEl.querySelector(".question-text");
+  if(h){ h.setAttribute("tabindex", "-1"); }
+}
+
+/* ================= review / browse ================= */
+function reviewQuestionCard(q, prog){
+  var saved = prog.answers[q.id] || null;
+  var opts = ["A","B","C","D"].map(function(letter){
+    var cls = "opt";
+    if(letter === q.answer) cls += " is-correct";
+    else if(saved && saved.chosen === letter) cls += " is-wrong";
+    else if(saved) cls += " is-dim";
+    var mark = letter === q.answer ? ' <span class="badge badge-ok">correct</span>'
+      : (saved && saved.chosen === letter ? ' <span class="badge badge-bad">you chose</span>' : "");
+    return '<li><div class="' + cls + '" role="presentation"><span class="letter">' + letter +
+      '</span><span class="opt-text">' + esc(q.options[letter]) + mark + "</span></div></li>";
+  }).join("");
+  var flag = prog.flagged.indexOf(q.id) >= 0;
+  var status = !saved
+    ? '<span class="badge">not attempted</span>'
+    : (saved.correct ? '<span class="badge badge-ok">answered correctly</span>' : '<span class="badge badge-bad">missed</span>');
+  return '<details class="card q-card"><summary><span class="mono">' + esc(q.id) + "</span> · " +
+    esc(domainName(q.domain)) + ' <span class="badge mono">' + esc(q.topic || "") + "</span> " + status +
+    (flag ? ' <span class="badge badge-flag">⚑ flagged</span>' : "") + "</summary>" +
+    '<div class="q-head" style="margin-top:.6rem">' + domainBadges(q) + "</div>" +
+    '<p class="scenario">' + esc(q.scenario) + "</p>" +
+    '<p class="question-text">' + esc(q.question) + "</p>" +
+    '<ol class="options">' + opts + "</ol>" +
+    explanationsHtml(q, ["A","B","C","D"], saved ? saved.chosen : null) +
+    sourcesHtml(q) +
+    '<div class="q-controls"><button type="button" class="btn btn-quiet flag-btn" data-action="flag-toggle" data-qid="' +
+    esc(q.id) + '" aria-pressed="' + flag + '">' + (flag ? "⚑ Flagged" : "⚑ Flag for review") + "</button>" +
+    '<a class="btn btn-quiet" href="#/practice?domain=' + esc(q.domain) + '">Practice this domain</a></div></details>';
+}
+function renderReview(mode){
+  setNav("review");
+  var prog = loadProgress();
+  var title = mode === "missed" ? "Review missed" : mode === "flagged" ? "Flagged questions" : "Browse all questions";
+  var list;
+  if(mode === "missed") list = QLIST.filter(function(q){ return prog.answers[q.id] && !prog.answers[q.id].correct; });
+  else if(mode === "flagged") list = QLIST.filter(function(q){ return prog.flagged.indexOf(q.id) >= 0; });
+  else list = QLIST.slice();
+  var head = '<h2 style="font-family:var(--serif);margin:.2rem 0 .3rem">' + esc(title) + "</h2>" +
+    '<p class="section-sub">' + list.length + " question" + (list.length === 1 ? "" : "s") +
+    " · explanations and sources included.</p>" +
+    '<nav class="home-actions" style="margin:0 0 1.2rem" aria-label="Review filters">' +
+    '<a class="btn ' + (mode === "missed" ? "btn-primary" : "btn-quiet") + '" href="#/review/missed">Missed<small>' +
+    QLIST.filter(function(q){ return prog.answers[q.id] && !prog.answers[q.id].correct; }).length + "</small></a>" +
+    '<a class="btn ' + (mode === "flagged" ? "btn-primary" : "btn-quiet") + '" href="#/review/flagged">Flagged<small>' +
+    prog.flagged.filter(function(id){ return QMAP[id]; }).length + "</small></a>" +
+    '<a class="btn ' + (mode === "all" ? "btn-primary" : "btn-quiet") + '" href="#/review/all">Browse all<small>' + QLIST.length + "</small></a></nav>";
+  if(!list.length){
+    var msg = mode === "missed" ? "Nothing missed — either nothing is answered yet, or every answer so far is correct. Nice work either way."
+      : mode === "flagged" ? "No flagged questions yet. Use the flag button on any practice question to park it here."
+      : "No questions in the bank.";
+    render(head + '<div class="card empty-state"><p aria-hidden="true" style="font-size:2rem;margin:0">◎</p><p class="big">' +
+      "Nothing here yet</p><p>" + esc(msg) + '</p><p><a class="btn btn-primary" href="#/practice">Go to practice</a></p></div>');
+    return;
+  }
+  render(head + list.map(function(q){ return reviewQuestionCard(q, prog); }).join(""));
+}
+
+/* ================= exam config ================= */
+function renderExamConfig(){
+  setNav("exam");
+  var existing = loadExamSession();
+  var hist = loadHistory();
+  var histHtml = hist.length
+    ? '<h3 style="margin:1.4rem 0 .3rem">Recent attempts</h3><ul class="history-list">' +
+      hist.map(function(h){
+        var d = new Date(h.ts);
+        return "<li>" + esc(h.lengthLabel || "") + " — <strong>" + esc(h.pct) + "%</strong> (" +
+          esc(h.correct) + "/" + esc(h.total) + ") · " + esc(d.toLocaleDateString()) + " " +
+          esc(d.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"})) + "</li>";
+      }).join("") + "</ul>"
+    : '<p class="section-sub">No timed attempts yet. Your last 10 scores are saved on this device; the best score shows on the home page.</p>';
+  var domChecks = DOMAINS.map(function(d, i){
+    var n = questionsIn(d.id).length;
+    return '<label class="check-pill"><input type="checkbox" name="exam-domain" value="' + esc(d.id) + '" checked> ' +
+      esc(d.id.toUpperCase()) + " — " + esc(d.name) + ' <span class="mono" style="color:var(--muted)">(' + n + ")</span></label>";
+  }).join("");
+  var html =
+    '<h2 style="font-family:var(--serif);margin:.2rem 0 .3rem">Timed exam</h2>' +
+    '<p class="section-sub">Configured like the real thing: ' + QLIST.length +
+    " questions currently in the bank. Longer exams sample proportionally to blueprint weights (13 / 17 / 33 / 22 / 15). Answer order is shuffled per question.</p>" +
+    (existing && existing.items
+      ? '<div class="banner" role="status"><p><strong>An exam is already in progress</strong> — ' +
+        existing.items.length + " questions" + (existing.endsAt ? ", timer running" : "") +
+        '.</p><span style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="btn btn-primary" href="#/exam/run">Resume it</a>' +
+        '<button type="button" class="btn btn-danger" data-action="abandon-exam">Abandon it</button></span></div>' : "") +
+    '<form id="exam-form" class="card"><fieldset><legend>Length</legend><div class="radio-row">' +
+    '<label class="radio-pill"><input type="radio" name="length" value="50" checked> 50 questions</label>' +
+    '<label class="radio-pill"><input type="radio" name="length" value="60"> 60 questions</label>' +
+    '<label class="radio-pill"><input type="radio" name="length" value="all"> All bank questions (' + QLIST.length + ")</label></div>" +
+    '<p class="kbd-hint" id="exam-length-hint">50-question papers split 7 / 8 / 16 / 11 / 8 across domains.</p></fieldset>' +
+    "<fieldset><legend>Timer</legend><div class=\"radio-row\">" +
+    '<label class="radio-pill"><input type="radio" name="duration" value="7200" checked> 120 minutes (real exam)</label>' +
+    '<label class="radio-pill"><input type="radio" name="duration" value="3600"> 60 minutes</label>' +
+    '<label class="radio-pill"><input type="radio" name="duration" value="0"> Untimed</label></div></fieldset>' +
+    "<fieldset><legend>Domains</legend><div class=\"radio-row\">" + domChecks + "</div>" +
+    '<p class="kbd-hint">Uncheck a domain to exclude it. With fewer bank questions than the chosen length, the exam uses what is available.</p></fieldset>' +
+    '<button type="submit" class="btn btn-primary">Start exam</button> ' +
+    '<a class="btn btn-quiet" href="#/">Back home</a></form>' + histHtml;
+  render(html);
+}
+function startExamFromForm(form){
+  var lenVal = form.querySelector('input[name="length"]:checked');
+  var durVal = form.querySelector('input[name="duration"]:checked');
+  var domVals = Array.prototype.map.call(
+    form.querySelectorAll('input[name="exam-domain"]:checked'),
+    function(i){ return i.value; });
+  if(!domVals.length){ window.alert("Select at least one domain."); return; }
+  var total = lenVal.value === "all" ? null : parseInt(lenVal.value, 10);
+  var availTotal = QLIST.filter(function(q){ return domVals.indexOf(q.domain) >= 0; }).length;
+  var effective = total == null ? availTotal : Math.min(total, availTotal);
+  var label = (total == null ? availTotal : total) + " questions" + (total != null && total > availTotal ? " (bank has " + availTotal + ")" : "");
+  var dur = parseInt(durVal.value, 10) || 0;
+  var s = startExamSession({
+    total: total, durationSec: dur, domainIds: domVals,
+    lengthLabel: label + (dur ? " · " + Math.round(dur / 60) + " min" : " · untimed")
+  });
+  if(!s){ window.alert("No questions available for that selection."); return; }
+  location.hash = "#/exam/run";
+  renderExamRun();
+}
+
+/* ================= exam run / review / results ================= */
+function examAnsweredCount(s){ return s.items.filter(function(i){ return i.chosen; }).length; }
+function renderExamRun(){
+  setNav("exam");
+  var s = loadExamSession();
+  if(!s || !s.items || !s.items.length){
+    render('<div class="card empty-state"><p class="big">No exam in progress</p><p>Start a new timed exam, or head back home.</p>' +
+      '<p><a class="btn btn-primary" href="#/exam">Set up an exam</a></p></div>');
+    return;
+  }
+  if(s.endsAt && Date.now() >= s.endsAt){ finalizeExam("time"); renderExamResults(); return; }
+  s.phase = "run";
+  if(s.idx < 0) s.idx = 0;
+  if(s.idx >= s.items.length) s.idx = s.items.length - 1;
+  saveExamSession(s);
+  var item = s.items[s.idx], q = QMAP[item.qid];
+  var answered = examAnsweredCount(s);
+  var opts = item.order.map(function(orig, dispIdx){
+    var disp = letterOf(dispIdx);
+    var cls = "opt" + (item.chosen === orig ? " is-selected" : "");
+    return '<li><button type="button" class="' + cls + '" data-action="exam-opt" data-orig="' + esc(orig) +
+      '" aria-pressed="' + (item.chosen === orig) + '"><span class="letter">' + disp + "</span>" +
+      '<span class="opt-text">' + esc(q.options[orig]) + "</span></button></li>";
+  }).join("");
+  var navBtns = s.items.map(function(it, i){
+    var cls = "nav-btn";
+    if(it.chosen) cls += " answered";
+    if(it.flagged) cls += " flagged";
+    if(i === s.idx) cls += " current";
+    return '<button type="button" class="' + cls + '" data-action="exam-nav" data-idx="' + i +
+      '" aria-label="Question ' + (i + 1) + (it.chosen ? ", answered" : ", unanswered") +
+      (it.flagged ? ", flagged" : "") + '"' + (i === s.idx ? ' aria-current="true"' : "") + ">" + (i + 1) + "</button>";
+  }).join("");
+  var remaining = examRemainingSec(s);
+  var warn = remaining != null && remaining < 300;
+  var timerHtml = s.endsAt
+    ? '<div class="timer-box' + (warn ? " warn" : "") + '" id="timer-box"><div class="tlabel">Time remaining</div>' +
+      '<div class="time" id="exam-timer" role="timer">' + esc(fmtClock(remaining)) + "</div>" +
+      (warn ? '<div style="color:var(--bad);font-size:.82rem;font-weight:700">Under 5 minutes — consider submitting</div>' : "") + "</div>"
+    : '<div class="timer-box"><div class="tlabel">Elapsed</div><div class="time" id="exam-timer">' +
+      esc(fmtClock(Math.floor((Date.now() - s.startedAt) / 1000))) + "</div></div>";
+  var html =
+    '<div class="q-head" style="margin-top:.2rem"><h2 style="font-family:var(--serif);margin:.1rem .7rem .1rem 0">Timed exam</h2>' +
+    '<span class="badge mono">Question ' + (s.idx + 1) + " of " + s.items.length + "</span>" +
+    '<span class="badge">' + answered + " answered</span>" +
+    (s.items.some(function(i){ return i.flagged; }) ? '<span class="badge badge-flag">⚑ ' + s.items.filter(function(i){ return i.flagged; }).length + " flagged</span>" : "") +
+    '<span class="spacer"></span><button type="button" class="btn btn-quiet flag-btn" data-action="exam-flag-toggle" aria-pressed="' +
+    item.flagged + '">' + (item.flagged ? "⚑ Flagged" : "⚑ Flag for review") + "</button></div>" +
+    progressBar(answered, s.items.length, "Exam progress") +
+    '<div class="q-layout"><section class="card" aria-label="Current exam question">' +
+    '<div class="q-head">' + domainBadges(q) +
+    '<span class="badge mono">answer order shuffled</span></div>' +
+    '<p class="scenario">' + esc(q.scenario) + "</p>" +
+    '<p class="question-text">' + esc(q.question) + "</p>" +
+    '<ol class="options" aria-label="Answer options">' + opts + "</ol>" +
+    '<div class="q-controls">' +
+    '<button type="button" class="btn btn-quiet" data-action="exam-prev"' + (s.idx === 0 ? " disabled" : "") + ">← Previous</button>" +
+    (s.idx < s.items.length - 1
+      ? '<button type="button" class="btn btn-primary" data-action="exam-next">Next →</button>'
+      : '<button type="button" class="btn btn-primary" data-action="exam-go-review">Review before submitting</button>') +
+    '<span class="spacer"></span><a class="btn btn-quiet" href="#/exam/review">Review &amp; submit</a></div>' +
+    '<p class="kbd-hint">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> choose · <kbd>F</kbd> flag · arrows move. Answers save as you go.</p>' +
+    "</section>" +
+    '<aside class="card side-card" aria-label="Exam timer and navigator">' + timerHtml +
+    '<h3 style="margin-top:1.1rem">Navigator</h3><div class="nav-grid">' + navBtns + "</div>" +
+    '<div class="nav-legend"><span><i style="background:var(--accent2)"></i>Answered</span>' +
+    '<span><i style="background:var(--warn-bg);border:1px solid var(--flag)"></i>Flagged ●</span>' +
+    '<span><i style="background:var(--surface);border:1.5px solid var(--accent)"></i>Current</span></div>' +
+    '<div style="margin-top:1.1rem;display:grid;gap:.5rem"><a class="btn btn-primary" href="#/exam/review">Review &amp; submit exam</a>' +
+    '<button type="button" class="btn btn-danger" data-action="abandon-exam">Abandon exam</button></div></aside></div>';
+  render(html);
+  tickTimer();
+}
+function renderExamReview(){
+  setNav("exam");
+  var s = loadExamSession();
+  if(!s || !s.items){ location.hash = "#/exam"; return; }
+  var answered = examAnsweredCount(s);
+  var unanswered = s.items.length - answered;
+  var flagged = s.items.filter(function(i){ return i.flagged; });
+  var rows = s.items.map(function(it, i){
+    var q = QMAP[it.qid];
+    var state = !it.chosen ? '<span class="badge badge-bad">unanswered</span>' : '<span class="badge badge-ok">answered</span>';
+    return '<div class="review-jump-row"><span><span class="mono">Q' + (i + 1) + "</span> · " +
+      esc(q ? q.id : it.qid) + " · " + esc(domainName(q ? q.domain : "")) + " " + state +
+      (it.flagged ? ' <span class="badge badge-flag">⚑ flagged</span>' : "") +
+      '</span><button type="button" class="btn btn-quiet" data-action="exam-jump" data-idx="' + i + '">Go to question</button></div>';
+  }).join("");
+  var remaining = examRemainingSec(s);
+  var html =
+    '<h2 style="font-family:var(--serif);margin:.2rem 0 .3rem">Review before submitting</h2>' +
+    '<p class="section-sub">' + answered + " of " + s.items.length + " answered · " + unanswered +
+    " unanswered · " + flagged.length + " flagged" +
+    (remaining != null ? " · <strong>" + esc(fmtClock(remaining)) + " remaining</strong>" : "") +
+    ". Nothing is scored until you submit.</p>" +
+    '<div class="card">' + rows + "</div>" +
+    '<div class="q-controls"><a class="btn btn-quiet" href="#/exam/run">← Back to questions</a>' +
+    '<span class="spacer"></span><button type="button" class="btn btn-primary" data-action="exam-submit">Submit exam</button></div>';
+  render(html);
+}
+function examReviewDetailHtml(result){
+  return result.items.map(function(it, i){
+    var q = QMAP[it.qid]; if(!q) return "";
+    var opts = it.order.map(function(orig, dispIdx){
+      var disp = letterOf(dispIdx);
+      var cls = "opt";
+      if(orig === q.answer) cls += " is-correct";
+      else if(it.chosen === orig) cls += " is-wrong";
+      else if(it.chosen) cls += " is-dim";
+      var mark = orig === q.answer ? ' <span class="badge badge-ok">correct</span>'
+        : (it.chosen === orig ? ' <span class="badge badge-bad">your answer</span>' : "");
+      return '<li><div class="' + cls + '"><span class="letter">' + disp + "</span>" +
+        '<span class="opt-text">' + esc(q.options[orig]) + mark + "</span></div></li>";
+    }).join("");
+    var verdict = !it.chosen ? '<span class="badge badge-bad">unanswered</span>'
+      : (it.chosen === q.answer ? '<span class="badge badge-ok">correct</span>' : '<span class="badge badge-bad">incorrect</span>');
+    return '<article class="card exam-item-card"><div class="q-head"><strong>Q' + (i + 1) + "</strong>" +
+      domainBadges(q) + verdict + (it.flagged ? '<span class="badge badge-flag">⚑ flagged</span>' : "") + "</div>" +
+      '<p class="scenario">' + esc(q.scenario) + "</p>" +
+      '<p class="question-text">' + esc(q.question) + "</p>" +
+      '<ol class="options">' + opts + "</ol>" +
+      explanationsHtmlDisplay(q, it) + sourcesHtml(q) + "</article>";
+  }).join("");
+}
+function renderExamResults(params){
+  setNav("exam");
+  var r = store.get(K.lastExam, null);
+  if(!r || !r.items){
+    render('<div class="card empty-state"><p class="big">No results yet</p><p>Finish a timed exam and your score will appear here.</p>' +
+      '<p><a class="btn btn-primary" href="#/exam">Start a timed exam</a></p></div>');
+    return;
+  }
+  /* keep practice progress in sync with the latest attempt */
+  r.items.forEach(function(it){ if(it.chosen && QMAP[it.qid]) recordAnswer(it.qid, it.chosen); });
+  var showReview = params && params.get("review") === "1";
+  var missed = r.items.filter(function(it){ var q = QMAP[it.qid]; return q && it.chosen !== q.answer; });
+  var perRows = r.perDomain.map(function(p){
+    return "<tr><td><span class=\"mono\">" + esc(p.id.toUpperCase()) + "</span> " + esc(domainName(p.id)) +
+      "</td><td>" + p.c + " / " + p.t + "</td><td><div class=\"mini-bar\" role=\"img\" aria-label=\"" +
+      esc(p.pct) + ' percent"><i style="width:' + p.pct + '%"></i></div></td><td><strong>' + p.pct + "%</strong></td></tr>";
+  }).join("");
+  var when = new Date(r.finishedAt);
+  var html =
+    '<h2 style="font-family:var(--serif);margin:.2rem 0 .3rem">Exam results</h2>' +
+    '<p class="section-sub">' + esc(r.lengthLabel || "") + " · finished " +
+    esc(when.toLocaleString()) + (r.reason === "time" ? " · submitted automatically at time limit" : "") + "</p>" +
+    '<div class="card score-hero"><div class="score-ring" style="--p:' + r.pct + '" role="img" aria-label="Score ' + r.pct + ' percent">' +
+    '<span class="pct">' + r.pct + '%</span><span class="cap">score</span></div>' +
+    '<div><p style="margin:.2rem 0"><strong>' + r.correct + " correct</strong> of " + r.total + " · " +
+    (r.total - r.correct) + " missed or blank</p>" +
+    "<p style=\"margin:.2rem 0;color:var(--muted)\">Time used: <strong style=\"color:var(--ink)\">" + esc(fmtDuration(r.elapsedSec)) + "</strong>" +
+    (r.durationSec ? " of " + esc(fmtDuration(r.durationSec)) : " (untimed)") + "</p>" +
+    '<div class="home-actions"><a class="btn btn-primary" href="#/exam/results?review=1">Review all questions</a>' +
+    (missed.length
+      ? '<button type="button" class="btn btn-quiet" data-action="retry-missed">Retry missed questions<small>' + missed.length + "</small></button>"
+      : '<span class="badge badge-ok">No missed questions to retry</span>') +
+    '<a class="btn btn-quiet" href="#/exam">New exam</a><a class="btn btn-quiet" href="#/">Home</a></div></div></div>' +
+    '<h3 style="font-family:var(--serif);margin:1.5rem 0 .6rem">Per-domain breakdown</h3>' +
+    '<div class="card" style="overflow-x:auto"><table class="breakdown"><thead><tr><th>Domain</th><th>Correct</th><th>Accuracy</th><th></th></tr></thead>' +
+    "<tbody>" + perRows + "</tbody></table></div>";
+  if(showReview){
+    html += '<h3 style="font-family:var(--serif);margin:1.6rem 0 .8rem">Review all questions</h3>' +
+      '<p class="section-sub">Options appear in the shuffled order you saw them. Explanations are keyed to the original option letters.</p>' +
+      examReviewDetailHtml(r);
+  }
+  render(html);
+}
+function tickTimer(){
+  var s = loadExamSession();
+  if(!s) return;
+  var el = document.getElementById("exam-timer");
+  var box = document.getElementById("timer-box");
+  if(s.endsAt){
+    var rem = examRemainingSec(s);
+    if(el) el.textContent = fmtClock(rem);
+    if(box && rem < 300 && rem >= 0 && !box.classList.contains("warn")){
+      box.classList.add("warn");
+      var note = document.createElement("div");
+      note.style.cssText = "color:var(--bad);font-size:.82rem;font-weight:700";
+      note.textContent = "Under 5 minutes — consider submitting";
+      box.appendChild(note);
+    }
+    if(rem <= 0) checkExamExpiry();
+  } else if(el){
+    el.textContent = fmtClock(Math.floor((Date.now() - s.startedAt) / 1000));
+  }
+}
+
+/* ================= routing ================= */
+function parseRoute(){
+  var h = (location.hash || "#/").replace(/^#/, "");
+  var parts = h.split("?");
+  var path = parts[0] || "/";
+  var params = new URLSearchParams(parts[1] || "");
+  return {path:path, params:params, name: routeName(path)};
+}
+function routeName(path){
+  if(path === "/" || path === "") return "home";
+  if(path === "/practice") return "practice";
+  if(path === "/exam") return "exam-config";
+  if(path === "/exam/run") return "exam-run";
+  if(path === "/exam/review") return "exam-review";
+  if(path === "/exam/results" || path === "/results") return "exam-results";
+  if(path === "/review/missed") return "review-missed";
+  if(path === "/review/flagged") return "review-flagged";
+  if(path === "/review/all" || path === "/review") return "review-all";
+  return "home";
+}
+function currentParams(){ return parseRoute().params; }
+function renderRoute(preserve){
+  if(!BANK){
+    setNav("home");
+    render(missingBankHtml("data.js missing or invalid"));
+    return;
+  }
+  checkExamExpiry();
+  var route = parseRoute();
+  switch(route.name){
+    case "practice": renderPractice(route.params, preserve); break;
+    case "exam-config": renderExamConfig(); break;
+    case "exam-run": renderExamRun(); break;
+    case "exam-review": renderExamReview(); break;
+    case "exam-results": renderExamResults(route.params); break;
+    case "review-missed": renderReview("missed"); break;
+    case "review-flagged": renderReview("flagged"); break;
+    case "review-all": renderReview("all"); break;
+    default: renderHome();
+  }
+}
+
+/* ================= events ================= */
+function onAction(action, el){
+  var s, idx;
+  switch(action){
+    case "skip":
+      appEl.setAttribute("tabindex", "-1"); appEl.focus({preventScroll:true});
+      window.scrollTo(0, 0); break;
+    case "theme-toggle": toggleTheme(); break;
+    case "reset-progress":
+      if(window.confirm("Reset all saved answers and flags? Exam history and your best score are kept. This cannot be undone.")){
+        saveProgress({answers:{}, flagged:[]});
+        store.del(K.practice);
+        location.hash = "#/practice?domain=all";
+        renderPractice(new URLSearchParams("domain=all"), false);
+      } break;
+    case "p-opt": {
+      s = loadPracticeSession(); if(!s) break;
+      var q = QMAP[s.order[s.idx]]; if(!q || s.submitted[q.id]) break;
+      s.pending[q.id] = el.getAttribute("data-letter");
+      savePracticeSession(s);
+      renderPractice(currentParams(), true); break;
+    }
+    case "p-submit": {
+      s = loadPracticeSession(); if(!s) break;
+      var q2 = QMAP[s.order[s.idx]];
+      var pend = s.pending[q2.id];
+      if(pend) practiceSubmit(pend);
+      break;
+    }
+    case "p-next": s = loadPracticeSession(); if(s) practiceGo(s.idx + 1); break;
+    case "p-prev": s = loadPracticeSession(); if(s) practiceGo(s.idx - 1); break;
+    case "p-nav": practiceGo(parseInt(el.getAttribute("data-idx"), 10) || 0); break;
+    case "p-flag-toggle": {
+      s = loadPracticeSession(); if(!s) break;
+      toggleFlag(s.order[s.idx]);
+      renderPractice(currentParams(), true); break;
+    }
+    case "flag-toggle": {
+      toggleFlag(el.getAttribute("data-qid"));
+      var route = parseRoute();
+      renderReview(route.name === "review-missed" ? "missed" : route.name === "review-flagged" ? "flagged" : "all");
+      break;
+    }
+    case "exam-opt": {
+      s = loadExamSession(); if(!s) break;
+      s.items[s.idx].chosen = el.getAttribute("data-orig");
+      saveExamSession(s);
+      renderExamRun(); break;
+    }
+    case "exam-next": s = loadExamSession(); if(s){ s.idx++; saveExamSession(s); renderExamRun(); } break;
+    case "exam-prev": s = loadExamSession(); if(s){ s.idx--; saveExamSession(s); renderExamRun(); } break;
+    case "exam-nav": case "exam-jump":
+      s = loadExamSession(); if(!s) break;
+      s.idx = parseInt(el.getAttribute("data-idx"), 10) || 0;
+      saveExamSession(s);
+      if(action === "exam-jump") location.hash = "#/exam/run";
+      renderExamRun(); break;
+    case "exam-flag-toggle":
+      s = loadExamSession(); if(!s) break;
+      s.items[s.idx].flagged = !s.items[s.idx].flagged;
+      saveExamSession(s); renderExamRun(); break;
+    case "exam-go-review": location.hash = "#/exam/review"; renderExamReview(); break;
+    case "exam-submit":
+      if(window.confirm("Submit this exam? Unanswered questions will be scored as incorrect.")){
+        finalizeExam("submitted");
+        location.hash = "#/exam/results";
+        renderExamResults(new URLSearchParams());
+      } break;
+    case "abandon-exam":
+      if(window.confirm("Abandon this exam attempt? It will not be saved to your history.")){
+        store.del(K.exam);
+        renderRoute(false);
+      } break;
+    case "retry-missed": {
+      var r = store.get(K.lastExam, null);
+      if(!r) break;
+      var missedIds = r.items.filter(function(it){
+        var qq = QMAP[it.qid]; return qq && it.chosen !== qq.answer;
+      }).map(function(it){ return it.qid; });
+      if(!missedIds.length){ window.alert("No missed questions in the last exam."); break; }
+      newPracticeSession("all", true, missedIds, "Retry missed · " + missedIds.length + " questions");
+      location.hash = "#/practice";
+      renderPractice(new URLSearchParams(), false);
+      break;
+    }
+  }
+}
+document.addEventListener("click", function(e){
+  var t = e.target.closest ? e.target.closest("[data-action]") : null;
+  if(t) onAction(t.getAttribute("data-action"), t);
+});
+document.addEventListener("submit", function(e){
+  var f = e.target;
+  if(f.id === "practice-form"){
+    e.preventDefault();
+    var dom = f.querySelector("#p-domain").value;
+    var shuf = f.querySelector("#p-shuffle").checked;
+    newPracticeSession(dom, shuf, null, null);
+    renderPractice(new URLSearchParams(), false);
+  } else if(f.id === "exam-form"){
+    e.preventDefault();
+    startExamFromForm(f);
+  }
+});
+document.addEventListener("change", function(e){
+  var f = e.target.closest ? e.target.closest("#exam-form") : null;
+  if(f && e.target.name === "length"){
+    var hint = document.getElementById("exam-length-hint");
+    if(hint){
+      hint.textContent = e.target.value === "50" ? "50-question papers split 7 / 8 / 16 / 11 / 8 across domains."
+        : e.target.value === "60" ? "60-question papers split 8 / 10 / 20 / 13 / 9 across domains."
+        : "Uses every question currently in the bank (" + QLIST.length + ").";
+    }
+  }
+});
+document.addEventListener("keydown", function(e){
+  if(e.metaKey || e.ctrlKey || e.altKey) return;
+  var tag = (e.target && e.target.tagName) || "";
+  if(tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+  var route = parseRoute();
+  var key = e.key;
+  if(route.name === "practice"){
+    var s = loadPracticeSession(); if(!s) return;
+    var q = QMAP[s.order[s.idx]]; if(!q) return;
+    var lower = key.toLowerCase();
+    var letter = null;
+    if(["1","2","3","4"].indexOf(key) >= 0) letter = letterOf(+key - 1);
+    else if(["a","b","c","d"].indexOf(lower) >= 0) letter = lower.toUpperCase();
+    if(letter && !s.submitted[q.id]){
+      e.preventDefault(); practiceSubmit(letter); return;
+    }
+    if(key === "Enter" && s.submitted[q.id]){
+      e.preventDefault(); practiceGo(s.idx + 1); return;
+    }
+    if(key === "Enter" && !s.submitted[q.id] && s.pending[q.id]){
+      e.preventDefault(); practiceSubmit(s.pending[q.id]); return;
+    }
+    if(lower === "f"){ e.preventDefault(); toggleFlag(q.id); renderPractice(currentParams(), true); return; }
+    if(key === "ArrowRight"){ e.preventDefault(); practiceGo(s.idx + 1); return; }
+    if(key === "ArrowLeft"){ e.preventDefault(); practiceGo(s.idx - 1); return; }
+  } else if(route.name === "exam-run"){
+    var es = loadExamSession(); if(!es || !es.items[es.idx]) return;
+    var eitem = es.items[es.idx];
+    var elower = key.toLowerCase();
+    var eletter = null, eorig = null;
+    if(["1","2","3","4"].indexOf(key) >= 0) eletter = letterOf(+key - 1);
+    else if(["a","b","c","d"].indexOf(elower) >= 0) eletter = elower.toUpperCase();
+    if(eletter) eorig = eitem.order["ABCD".indexOf(eletter)];
+    if(eorig){
+      e.preventDefault();
+      eitem.chosen = eorig; saveExamSession(es); renderExamRun(); return;
+    }
+    if(elower === "f"){
+      e.preventDefault(); eitem.flagged = !eitem.flagged; saveExamSession(es); renderExamRun(); return;
+    }
+    if(key === "ArrowRight"){ e.preventDefault(); es.idx = Math.min(es.items.length - 1, es.idx + 1); saveExamSession(es); renderExamRun(); return; }
+    if(key === "ArrowLeft"){ e.preventDefault(); es.idx = Math.max(0, es.idx - 1); saveExamSession(es); renderExamRun(); }
+  }
+});
+
+/* ================= theme ================= */
+function applyTheme(t){ document.documentElement.setAttribute("data-theme", t); }
+function toggleTheme(){
+  var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  var next = cur === "dark" ? "light" : "dark";
+  applyTheme(next); store.set(K.theme, next);
+}
+function initTheme(){
+  var saved = store.get(K.theme, null);
+  if(saved === "dark" || saved === "light"){ applyTheme(saved); return; }
+  var prefersDark = false;
+  try{ prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches; }catch(e){}
+  applyTheme(prefersDark ? "dark" : "light");
+}
+
+/* ================= boot ================= */
+function boot(){
+  appEl = document.getElementById("app");
+  initTheme();
+  var ok = (typeof window !== "undefined") && initBank();
+  if(!ok){
+    setNav("home");
+    render(missingBankHtml(getBank() ? "question bank is empty" : "data.js missing or invalid"));
+    return;
+  }
+  window.addEventListener("hashchange", function(){ renderRoute(false); });
+  setInterval(tickTimer, 1000);
+  renderRoute(false);
+}
+if(typeof document !== "undefined"){
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+}
+/* exposed for offline node tests */
+if(typeof window !== "undefined"){
+  window.__PAA_TEST__ = {
+    allocateCounts:allocateCounts, scoreExamItems:scoreExamItems,
+    sampleExamQids:sampleExamQids, fmtClock:fmtClock, esc:esc, safeUrl:safeUrl
+  };
+}
+</script>
+</body>
+</html>

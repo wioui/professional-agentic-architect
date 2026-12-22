@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Official exam guide
+    url: https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf
+    about: The authoritative blueprint, effective November 2026.
+  - name: Official training path
+    url: https://www.skills.google/paths/4525
+    about: Google Cloud courses, labs and skill badges for the certification.

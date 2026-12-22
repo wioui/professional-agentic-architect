@@ -1,0 +1,61 @@
+name: Validate questions
+
+on:
+  push:
+    paths:
+      - "exams/**"
+      - "utils/**"
+      - "practice/**"
+      - "guide_en.md"
+      - "README.md"
+      - ".github/workflows/validate.yml"
+  pull_request:
+    paths:
+      - "exams/**"
+      - "utils/**"
+      - "practice/**"
+      - "guide_en.md"
+      - "README.md"
+  schedule:
+    # Every Monday at 06:00 UTC: catch moved or deleted documentation pages.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate schema and consistency
+        run: python3 utils/validate_questions.py
+
+      - name: Check every source URL
+        run: python3 utils/validate_questions.py --urls
+
+      - name: Check generated files are up to date
+        run: |
+          python3 utils/build_practice.py
+          if ! git diff --quiet -- practice/data.js exams/paa/practice.en.md; then
+            echo "Generated files are stale. Run: python3 utils/build_practice.py"
+            git diff --stat
+            exit 1
+          fi
+
+      - name: Check practice app JavaScript syntax
+        run: |
+          python3 - <<'EOF'
+          import re
+          html = open("practice/index.html", encoding="utf-8").read()
+          js = "\n".join(re.findall(r"<script[^>]*>(.*?)</script>", html, re.S))
+          assert "window.PAA_BANK" in js, "practice app does not reference the generated bank"
+          open("/tmp/paa-app.js", "w", encoding="utf-8").write(js)
+          EOF
+          node --check /tmp/paa-app.js
